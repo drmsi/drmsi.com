@@ -1,1373 +1,268 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DRMSI - Professional Trading Signals & Market Analysis</title>
-    <meta name="description" content="Professional forex and crypto trading signals, real-time market analysis, and educational resources for traders.">
-
-    <!-- Google Consent Mode -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-
-      // Default consent to denied for all regions
-      gtag('consent', 'default', {
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied',
-        'analytics_storage': 'denied'
-      });
-    </script>
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-177577169-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'UA-177577169-1');
-    </script>
-
-    <!-- Cookie Consent CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0f0f0f;
-            --bg-secondary: #1a1a1a;
-            --bg-card: #1f1f1f;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --accent-gold: #fbbf24;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --border-color: #2a2a2a;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 15, 15, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 1000;
-        }
-
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent-gold);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            margin-top: 80px;
-            padding: 6rem 2rem 4rem;
-            text-align: center;
-            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--accent-gold), #f59e0b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-            padding: 1rem 2.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
-        }
-
-        /* Container */
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Section */
-        section {
-            padding: 4rem 0;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--text-primary);
-        }
-
-        /* Live Market Tickers */
-        .market-tickers {
-            background: var(--bg-secondary);
-            padding: 2rem 0;
-            overflow: hidden;
-        }
-
-        .ticker-container {
-            display: flex;
-            gap: 2rem;
-            animation: scroll 30s linear infinite;
-        }
-
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .ticker-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            background: var(--bg-card);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            white-space: nowrap;
-            min-width: 200px;
-        }
-
-        .ticker-symbol {
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .ticker-price {
-            color: var(--accent-gold);
-        }
-
-        .ticker-change.positive {
-            color: var(--accent-green);
-        }
-
-        .ticker-change.negative {
-            color: var(--accent-red);
-        }
-
-        /* TradingView Widget Container */
-        .tradingview-widget {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 1rem;
-            margin: 2rem 0;
-            border: 1px solid var(--border-color);
-        }
-
-        /* Services Section */
-        .services-section {
-            padding: 4rem 0;
-        }
-
-        .app-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0 3rem;
-        }
-
-        .app-links img {
-            width: 125px;
-            height: 125px;
-            transition: transform 0.3s;
-        }
-
-        .app-links img:hover {
-            transform: scale(1.05);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .service-box {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid var(--border-color);
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .service-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.1);
-        }
-
-        .service-box h3 {
-            color: var(--accent-gold);
-            margin: 1rem 0;
-        }
-
-        /* Gold Chart Section */
-        .gold-chart-section {
-            background: var(--bg-secondary);
-            padding: 3rem 0;
-        }
-
-        /* Articles Grid */
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .article-card {
-            background: var(--bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .article-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.1);
-        }
-
-        .article-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-        }
-
-        .article-content {
-            padding: 1.5rem;
-        }
-
-        .article-meta {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        .article-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-        }
-
-        .article-excerpt {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .article-link {
-            color: var(--accent-gold);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .article-link:hover {
-            text-decoration: underline;
-        }
-
-        .load-more-btn {
-            display: block;
-            margin: 3rem auto 0;
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-            padding: 1rem 3rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background 0.3s, border-color 0.3s;
-        }
-
-        .load-more-btn:hover {
-            background: var(--bg-secondary);
-            border-color: var(--accent-gold);
-        }
-
-        /* Education Section */
-        .education-section {
-            background: var(--bg-secondary);
-        }
-
-        .education-categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .education-card {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .education-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--accent-gold);
-        }
-
-        .resource-list {
-            list-style: none;
-        }
-
-        .resource-list li {
-            padding: 0.75rem 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .resource-list li:last-child {
-            border-bottom: none;
-        }
-
-        .resource-list a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: color 0.3s;
-        }
-
-        .resource-list a:hover {
-            color: var(--accent-gold);
-        }
-
-        /* About Us Section */
-        .about-section {
-            padding: 4rem 0;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            align-items: center;
-            margin-top: 2rem;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        .about-image img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-        }
-
-        .about-text h3 {
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-            font-size: 2rem;
-        }
-
-        .about-text p {
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* NFT Section */
-        .nft-section {
-            background: var(--bg-secondary);
-            padding: 4rem 0;
-        }
-
-        .nft-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .nft-card {
-            background: var(--bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .nft-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);
-        }
-
-        .nft-image {
-            width: 100%;
-            height: 250px;
-            overflow: hidden;
-        }
-
-        .nft-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .nft-details {
-            padding: 1.5rem;
-        }
-
-        .nft-details h4 {
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .nft-details p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .nft-author {
-            color: var(--accent-gold);
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-        }
-
-        .view-all-btn {
-            display: inline-block;
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            margin: 2rem 0;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .view-all-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border-color);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: var(--bg-card);
-            border-radius: 50%;
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: background 0.3s;
-        }
-
-        .social-links a:hover {
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: var(--bg-primary);
-                border-bottom: 1px solid var(--border-color);
-                padding: 1rem 2rem;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .articles-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .articles-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1025px) {
-            .articles-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mohammad Ibreighith | Anesthesia, ICU and Pain</title>
+<meta name="description" content="Dr. Mohammad (DrMSI) Ibreighith, Anesthesia and ICU Specialist in Salmiya, Kuwait. Regional anesthesia, acute pain and pain management procedures.">
+<link rel="canonical" href="https://drmsi.com/">
+<link rel="icon" href="/images/favicon.png">
+<meta property="og:title" content="Dr. Mohammad (DrMSI) Ibreighith">
+<meta property="og:description" content="Anesthesia and ICU Specialist. Regional anesthesia and pain management.">
+<meta property="og:image" content="https://drmsi.com/images/portrait.jpg">
+<meta property="og:url" content="https://drmsi.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--film:#0c1a22;--bone:#cfe2e8;--dye:#ffb14a;--paper:#eef3f3;--ink:#12303a;--scrub:#0d655f}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+html[lang="en"] [lang="ar"],html[lang="ar"] [lang="en"]{display:none!important}
+a{color:var(--scrub)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--dye);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.brand{font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.lang{font:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:4px 16px;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:48px 80px}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.35}
+.role{font-size:clamp(1.15rem,2.2vw,1.45rem);margin-top:20px;max-width:30em;line-height:1.45}
+.where{margin-top:14px;color:#46636d}
+.where p+p{margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;background:var(--scrub);color:#fff;text-decoration:none;font-weight:500;border:1.5px solid var(--scrub)}
+.btn.alt{background:none;color:var(--scrub)}
+.portrait{width:100%;height:auto;max-width:420px;justify-self:end;border-radius:28px}
+.story{background:var(--film);color:var(--bone);padding-block:80px 0}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.story .intro p{margin-top:12px;max-width:36em;color:#97b1ba}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;align-self:start}
+.screen{width:min(100%,58svh);aspect-ratio:2/3;max-height:84svh;border-radius:50% / 34%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#213b47 0,#122530 55%,#08131a 100%);box-shadow:inset 0 0 60px #000a,0 0 0 1px #2b4752}
+.screen svg{width:100%;height:100%;display:block}
+.cam{transform-origin:0 0;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.bone{fill:#cfe2e81f;stroke:#cfe2e8a6;stroke-width:1}
+.flat{fill:#cfe2e812;stroke:#cfe2e85c;stroke-width:1}
+.long{fill:none;stroke:#cfe2e838;stroke-width:11;stroke-linecap:round}
+.long.thin{stroke-width:6}
+.rib{fill:none;stroke:#cfe2e824;stroke-width:4;stroke-linecap:round}
+.proc{fill:none;stroke:#cfe2e870;stroke-width:2;stroke-linecap:round}
+.spin{fill:#cfe2e855}
+.hole{fill:#08131a}
+.hl{opacity:0;transition:opacity .5s}
+.dot{fill:var(--dye)}
+.needle{stroke:#fff;stroke-width:1.3;stroke-linecap:round}
+.tip{fill:#fff}
+.nerve{fill:none;stroke:var(--dye);stroke-width:2.2;stroke-linecap:round}
+.canal{fill:none;stroke:var(--dye);stroke-width:5;stroke-linecap:round;opacity:.8}
+.pulse{fill:none;stroke:var(--dye);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.p2{animation-delay:.6s}.p3{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+.captions{display:grid;text-align:center;color:var(--dye);font-weight:500}
+.cap{grid-area:1/1;opacity:0;transition:opacity .3s}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.4;transition:opacity .4s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;font-weight:600;color:#fff}
+.step p{margin-top:14px;font-size:1.1rem;max-width:30em}
+.about{padding-block:88px}
+.about p{margin-top:18px;max-width:36em;font-size:1.1rem}
+.contact{background:var(--scrub);color:#fff;padding-block:72px}
+.contact p{margin-top:12px;max-width:34em}
+.contact .btn{background:#fff;color:var(--scrub);border-color:#fff}
+.contact .btn.alt{background:none;color:#fff}
+footer{padding-block:36px;font-size:.92rem;color:#46636d}
+footer nav{flex-wrap:wrap;margin-bottom:14px}
+footer nav a{color:var(--ink)}
+@media (max-width:820px){
+  header nav a{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:8px 56px}
+  .portrait{order:-1;justify-self:center;max-width:290px}
+  .story{padding-top:56px}
+  .cols{display:block}
+  .stage{height:56svh;background:var(--film);z-index:2;justify-content:flex-end;padding-block:8px 10px;gap:6px}
+  .screen{width:auto;height:calc(56svh - 56px);aspect-ratio:4/5;border-radius:44% / 34%}
+  .step{min-height:44svh;justify-content:flex-start;padding-top:18px}
+  .steps{padding-bottom:12svh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cam,.hl,.cap,.step{transition:none}
+  .pulse{animation:none;opacity:.7}
+  .p2,.p3{display:none}
+}
+.screen[data-step="cervical"] .cam{transform:translate(-300px,-12px) scale(2.5)}
+.screen[data-step="cervical"] .hl-cervical,.screen[data-step="cervical"] .cap-cervical{opacity:1}
+.screen[data-step="shoulder"] .cam{transform:translate(-40px,-144px) scale(2.4)}
+.screen[data-step="shoulder"] .hl-shoulder,.screen[data-step="shoulder"] .cap-shoulder{opacity:1}
+.screen[data-step="back"] .cam{transform:translate(-180px,-437px) scale(1.9)}
+.screen[data-step="back"] .hl-back,.screen[data-step="back"] .cap-back{opacity:1}
+.screen[data-step="facet"] .cam{transform:translate(-382px,-859px) scale(2.8)}
+.screen[data-step="facet"] .hl-facet,.screen[data-step="facet"] .cap-facet{opacity:1}
+.screen[data-step="prf"] .cam{transform:translate(-455px,-876px) scale(2.8)}
+.screen[data-step="prf"] .hl-prf,.screen[data-step="prf"] .cap-prf{opacity:1}
+.screen[data-step="rf"] .cam{transform:translate(-340px,-812px) scale(2.7)}
+.screen[data-step="rf"] .hl-rf,.screen[data-step="rf"] .cap-rf{opacity:1}
+.screen[data-step="epidural"] .cam{transform:translate(-336px,-724px) scale(2.6)}
+.screen[data-step="epidural"] .hl-epidural,.screen[data-step="epidural"] .cap-epidural{opacity:1}
+.screen[data-step="si"] .cam{transform:translate(-320px,-895px) scale(2.5)}
+.screen[data-step="si"] .hl-si,.screen[data-step="si"] .cap-si{opacity:1}
+.screen[data-step="acute"] .cam{transform:translate(0px,0px) scale(1)}
+.screen[data-step="acute"] .hl-acute,.screen[data-step="acute"] .cap-acute{opacity:1}
+.screen[data-step="regional"] .cam{transform:translate(0px,0px) scale(1)}
+.screen[data-step="regional"] .hl-regional,.screen[data-step="regional"] .cap-regional{opacity:1}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav>
-            <a href="/" class="logo">DRMSI</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#analysis">Analysis</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#nft">NFT Market</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <h1>Professional Trading Intelligence</h1>
-        <p style="font-style: italic; color: var(--accent-gold); margin-bottom: 1rem;">Empower yourself with knowledge, transform your life with action.</p>
-        <p>Real-time market analysis, trading signals, and educational resources for serious traders</p>
-        <a href="#analysis" class="cta-button">Explore Market Analysis</a>
-    </section>
-
-    <!-- Live Market Tickers -->
-    <div class="market-tickers">
-        <div class="ticker-container">
-            <!-- Duplicate for infinite scroll effect -->
-            <div class="ticker-item">
-                <span class="ticker-symbol">EUR/USD</span>
-                <span class="ticker-price">1.0852</span>
-                <span class="ticker-change positive">+0.45%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">GBP/USD</span>
-                <span class="ticker-price">1.2634</span>
-                <span class="ticker-change negative">-0.23%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">BTC/USD</span>
-                <span class="ticker-price">48,523</span>
-                <span class="ticker-change positive">+2.34%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">XAU/USD</span>
-                <span class="ticker-price">2,042</span>
-                <span class="ticker-change positive">+0.87%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">ETH/USD</span>
-                <span class="ticker-price">2,634</span>
-                <span class="ticker-change positive">+3.12%</span>
-            </div>
-            <!-- Duplicate items for seamless loop -->
-            <div class="ticker-item">
-                <span class="ticker-symbol">EUR/USD</span>
-                <span class="ticker-price">1.0852</span>
-                <span class="ticker-change positive">+0.45%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">GBP/USD</span>
-                <span class="ticker-price">1.2634</span>
-                <span class="ticker-change negative">-0.23%</span>
-            </div>
-            <div class="ticker-item">
-                <span class="ticker-symbol">BTC/USD</span>
-                <span class="ticker-price">48,523</span>
-                <span class="ticker-change positive">+2.34%</span>
-            </div>
-        </div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">DrMSI</a>
+    <nav>
+      <a href="#treatments"><span lang="en">Treatments</span><span lang="ar">العلاجات</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="ar">نبذة</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span></a>
+      <button class="lang" id="lang" type="button"><span lang="en">العربية</span><span lang="ar">English</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1><span lang="en">Dr. Mohammad Ibreighith</span><span lang="ar">د. محمد ابريغيث</span></h1>
+      <p class="role"><span lang="en">Anesthesia &amp; ICU Specialist, fellowship-trained in regional anesthesia and acute pain</span><span lang="ar">أخصائي التخدير والعناية المركزة، حاصل على زمالة في التخدير الناحي وعلاج الألم الحاد</span></p>
+      <div class="where"><p><span lang="en">The European Society of Regional Anaesthesia &amp; Pain Therapy</span><span lang="ar">الجمعية الأوروبية للتخدير الناحي وعلاج الألم</span></p><p><span lang="en">Salmiya, Hawalli, Kuwait</span><span lang="ar">السالمية، حولي، الكويت</span></p></div>
+      <div class="actions">
+        <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="ar">تواصل معي</span></a>
+        <a class="btn alt" href="#treatments"><span lang="en">See treatments</span><span lang="ar">استعرض العلاجات</span></a>
+      </div>
     </div>
+    <img class="portrait" src="/images/portrait.jpg" width="900" height="1034" alt="Dr. Mohammad Ibreighith">
+  </section>
 
-    <!-- Services Section -->
-    <section class="services-section">
-        <div class="container">
-            <h2 class="section-title">Our <span style="color: var(--accent-gold);">Services</span></h2>
-            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-                Master your finances, explore business ideas, prioritize your health - all with DrMSI
-            </p>
-
-            <div class="app-links">
-                <a href="https://apps.apple.com/tt/developer/mohammad-ibreighith/id911144500" target="_blank">
-                    <img src="images/applestore.png" alt="Download on App Store">
-                </a>
-                <a href="https://play.google.com/store/apps/dev?id=7509485406304298835" target="_blank">
-                    <img src="images/googleplay.png" alt="Get it on Google Play">
-                </a>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-box">
-                    <h3>Trading Technical Analysis</h3>
-                    <p>Level up your trading: DrMSI equips you with powerful technical analysis tools.</p>
-                    <p>Trade smarter, not harder: DrMSI simplifies technical analysis for profitable opportunities.</p>
-                </div>
-                <div class="service-box">
-                    <h3>Business Ideas</h3>
-                    <p>From concept to creation. Explore business ideas and build your entrepreneurial journey.</p>
-                </div>
-                <div class="service-box">
-                    <h3>Expert Support</h3>
-                    <p>Thrive, not just survive</p>
-                    <p>Get expert guidance on prioritizing your health</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gold Chart Section -->
-    <!-- <section class="gold-chart-section">
-        <div class="container">
-        </div>
-    </section> -->
-
-<br></br>
-    <!-- Banner Section -->
-    <section>
-        <div class="container">
-          <center>
-          <a href="https://one.justmarkets.link/a/ffrhc0iuso" referrerpolicy="no-referrer-when-downgrade"><img src="images/jm.jpg" style="max-width: 500px; width: 100%; height: auto;" /></a>
-          </center>
-        </div>
-		
-				
-    </section>
-
-<br></br>
-    <!-- Latest Market Analysis -->
-    <section id="analysis">
-        <div class="container">
-            <h2 class="section-title">Latest Market Analysis</h2>
-            
-
-		  
-            <!-- Articles Grid - n8n will populate this -->
-    <div class="articles-grid" id="articlesGrid">
-        <article class="article-card" data-date="2026-03-09T00:00:00.702Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 9</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Bitcoin Analysis - 2026-03-09-00-00</h3>
-        <p>Bitcoin price analysis: $66060, bearish trend with -6.75% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -6.75%
-            </span>
-            <a href="/articles/btc-usd-analysis-2026-03-09-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
+  <section class="story" id="treatments">
+    <div class="wrap intro">
+      <h2><span lang="en">Where does it hurt?</span><span lang="ar">أين موضع الألم؟</span></h2>
+      <p><span lang="en">Scroll to see each treatment and the area it targets. The drawing shows the body from behind and is an illustration only.</span><span lang="ar">مرّر للأسفل لترى كل علاج والمنطقة المستهدفة. الرسم يُظهر الجسم من الخلف وهو للتوضيح فقط.</span></p>
     </div>
-</article>
-        <article class="article-card" data-date="2026-03-09T00:00:00.702Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 9</span>
-            <span>🏷️ Cryptocurrency</span>
+    <div class="wrap cols">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="screen" id="screen" data-step="cervical">
+          <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+            <defs><radialGradient id="dye"><stop offset="0" stop-color="#ffb14a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient></defs>
+            <g class="cam"><ellipse cx="200" cy="50" rx="33" ry="38" class="flat"/><path d="M176 74Q200 92 224 74" class="proc"/><path d="M184 164.0C153 156.0 130 174.0 136 194.0" class="rib"/><path d="M216 164.0C247 156.0 270 174.0 264 194.0" class="rib"/><path d="M184 178.6C150 170.6 125 188.6 131 208.6" class="rib"/><path d="M216 178.6C250 170.6 275 188.6 269 208.6" class="rib"/><path d="M184 193.2C147 185.2 120 203.2 126 223.2" class="rib"/><path d="M216 193.2C253 185.2 280 203.2 274 223.2" class="rib"/><path d="M184 207.8C144 199.8 115 217.8 121 237.8" class="rib"/><path d="M216 207.8C256 199.8 285 217.8 279 237.8" class="rib"/><path d="M184 222.4C141 214.4 110 232.4 116 252.4" class="rib"/><path d="M216 222.4C259 214.4 290 232.4 284 252.4" class="rib"/><path d="M184 237.0C138 229.0 105 247.0 111 267.0" class="rib"/><path d="M216 237.0C262 229.0 295 247.0 289 267.0" class="rib"/><path d="M184 251.6C135 243.6 100 261.6 106 281.6" class="rib"/><path d="M216 251.6C265 243.6 300 261.6 294 281.6" class="rib"/><path d="M184 266.2C135 258.2 100 276.2 106 296.2" class="rib"/><path d="M216 266.2C265 258.2 300 276.2 294 296.2" class="rib"/><path d="M184 280.8C140 272.8 109 290.8 115 310.8" class="rib"/><path d="M216 280.8C260 272.8 291 290.8 285 310.8" class="rib"/><path d="M184 295.4C146 287.4 118 305.4 124 325.4" class="rib"/><path d="M216 295.4C254 287.4 282 305.4 276 325.4" class="rib"/><path d="M178 160C150 150 126 148 104 162" class="long thin"/><path d="M112 172L162 186L140 262C130 240 118 205 112 172Z" class="flat"/><circle cx="92" cy="184" r="17" class="bone"/><path d="M88 198C78 245 70 290 64 335" class="long"/><path d="M180 450C158 420 112 420 100 456C94 488 122 512 148 520C166 526 178 540 192 536L184 508Z" class="flat"/><circle cx="132" cy="524" r="17" class="bone"/><path d="M126 538C120 555 112 575 108 598" class="long"/><g transform="matrix(-1 0 0 1 400 0)"><path d="M178 160C150 150 126 148 104 162" class="long thin"/><path d="M112 172L162 186L140 262C130 240 118 205 112 172Z" class="flat"/><circle cx="92" cy="184" r="17" class="bone"/><path d="M88 198C78 245 70 290 64 335" class="long"/><path d="M180 450C158 420 112 420 100 456C94 488 122 512 148 520C166 526 178 540 192 536L184 508Z" class="flat"/><circle cx="132" cy="524" r="17" class="bone"/><path d="M126 538C120 555 112 575 108 598" class="long"/></g><rect x="189.0" y="92.0" width="22.0" height="7.2" rx="2.5" class="bone"/><path d="M189.0 95.6h-7M211.0 95.6h7" class="proc"/><ellipse cx="200" cy="95.6" rx="2.6" ry="2.4" class="spin"/><rect x="188.6" y="101.2" width="22.8" height="7.2" rx="2.5" class="bone"/><path d="M188.6 104.8h-7M211.4 104.8h7" class="proc"/><ellipse cx="200" cy="104.8" rx="2.6" ry="2.4" class="spin"/><rect x="188.2" y="110.4" width="23.6" height="7.2" rx="2.5" class="bone"/><path d="M188.2 114.0h-7M211.79999999999998 114.0h7" class="proc"/><ellipse cx="200" cy="114.0" rx="2.6" ry="2.4" class="spin"/><rect x="187.8" y="119.6" width="24.4" height="7.2" rx="2.5" class="bone"/><path d="M187.8 123.19999999999999h-7M212.20000000000002 123.19999999999999h7" class="proc"/><ellipse cx="200" cy="123.19999999999999" rx="2.6" ry="2.4" class="spin"/><rect x="187.4" y="128.8" width="25.2" height="7.2" rx="2.5" class="bone"/><path d="M187.4 132.4h-7M212.6 132.4h7" class="proc"/><ellipse cx="200" cy="132.4" rx="2.6" ry="2.4" class="spin"/><rect x="187.0" y="138.0" width="26.0" height="7.2" rx="2.5" class="bone"/><path d="M187.0 141.6h-7M213.0 141.6h7" class="proc"/><ellipse cx="200" cy="141.6" rx="2.6" ry="2.4" class="spin"/><rect x="186.6" y="147.2" width="26.8" height="7.2" rx="2.5" class="bone"/><path d="M186.6 150.79999999999998h-7M213.4 150.79999999999998h7" class="proc"/><ellipse cx="200" cy="150.79999999999998" rx="2.6" ry="2.4" class="spin"/><rect x="187.0" y="158.0" width="26.0" height="11.6" rx="4.1" class="bone"/><path d="M187.0 163.8h-7M213.0 163.8h7" class="proc"/><ellipse cx="200" cy="163.8" rx="2.6" ry="3.9" class="spin"/><rect x="186.55" y="172.6" width="26.9" height="11.6" rx="4.1" class="bone"/><path d="M186.55 178.4h-7M213.45000000000002 178.4h7" class="proc"/><ellipse cx="200" cy="178.4" rx="2.6" ry="3.9" class="spin"/><rect x="186.1" y="187.2" width="27.8" height="11.6" rx="4.1" class="bone"/><path d="M186.1 193.0h-7M213.9 193.0h7" class="proc"/><ellipse cx="200" cy="193.0" rx="2.6" ry="3.9" class="spin"/><rect x="185.65" y="201.8" width="28.7" height="11.6" rx="4.1" class="bone"/><path d="M185.65 207.60000000000002h-7M214.35 207.60000000000002h7" class="proc"/><ellipse cx="200" cy="207.60000000000002" rx="2.6" ry="3.9" class="spin"/><rect x="185.2" y="216.4" width="29.6" height="11.6" rx="4.1" class="bone"/><path d="M185.2 222.20000000000002h-7M214.79999999999998 222.20000000000002h7" class="proc"/><ellipse cx="200" cy="222.20000000000002" rx="2.6" ry="3.9" class="spin"/><rect x="184.75" y="231.0" width="30.5" height="11.6" rx="4.1" class="bone"/><path d="M184.75 236.8h-7M215.25 236.8h7" class="proc"/><ellipse cx="200" cy="236.8" rx="2.6" ry="3.9" class="spin"/><rect x="184.3" y="245.6" width="31.4" height="11.6" rx="4.1" class="bone"/><path d="M184.3 251.4h-7M215.70000000000002 251.4h7" class="proc"/><ellipse cx="200" cy="251.4" rx="2.6" ry="3.9" class="spin"/><rect x="183.85" y="260.2" width="32.3" height="11.6" rx="4.1" class="bone"/><path d="M183.85 266.0h-7M216.14999999999998 266.0h7" class="proc"/><ellipse cx="200" cy="266.0" rx="2.6" ry="3.9" class="spin"/><rect x="183.4" y="274.8" width="33.2" height="11.6" rx="4.1" class="bone"/><path d="M183.4 280.6h-7M216.60000000000002 280.6h7" class="proc"/><ellipse cx="200" cy="280.6" rx="2.6" ry="3.9" class="spin"/><rect x="182.95" y="289.4" width="34.1" height="11.6" rx="4.1" class="bone"/><path d="M182.95 295.2h-7M217.04999999999998 295.2h7" class="proc"/><ellipse cx="200" cy="295.2" rx="2.6" ry="3.9" class="spin"/><rect x="182.5" y="304.0" width="35.0" height="11.6" rx="4.1" class="bone"/><path d="M182.5 309.8h-7M217.5 309.8h7" class="proc"/><ellipse cx="200" cy="309.8" rx="2.6" ry="3.9" class="spin"/><rect x="182.05" y="318.6" width="35.9" height="11.6" rx="4.1" class="bone"/><path d="M182.05 324.40000000000003h-7M217.95000000000002 324.40000000000003h7" class="proc"/><ellipse cx="200" cy="324.40000000000003" rx="2.6" ry="3.9" class="spin"/><rect x="179.0" y="336" width="42" height="16.5" rx="5.8" class="bone"/><path d="M179.0 344.25h-7M221.0 344.25h7" class="proc"/><ellipse cx="200" cy="344.25" rx="2.6" ry="5.6" class="spin"/><rect x="178.0" y="357" width="44" height="16.5" rx="5.8" class="bone"/><path d="M178.0 365.25h-7M222.0 365.25h7" class="proc"/><ellipse cx="200" cy="365.25" rx="2.6" ry="5.6" class="spin"/><rect x="177.0" y="378" width="46" height="16.5" rx="5.8" class="bone"/><path d="M177.0 386.25h-7M223.0 386.25h7" class="proc"/><ellipse cx="200" cy="386.25" rx="2.6" ry="5.6" class="spin"/><rect x="176.0" y="399" width="48" height="16.5" rx="5.8" class="bone"/><path d="M176.0 407.25h-7M224.0 407.25h7" class="proc"/><ellipse cx="200" cy="407.25" rx="2.6" ry="5.6" class="spin"/><rect x="175.0" y="420" width="50" height="16.5" rx="5.8" class="bone"/><path d="M175.0 428.25h-7M225.0 428.25h7" class="proc"/><ellipse cx="200" cy="428.25" rx="2.6" ry="5.6" class="spin"/><path d="M178 443H222L212 500L202 522H198L188 500Z" class="bone"/><circle cx="191" cy="458" r="2.4" class="hole"/><circle cx="209" cy="458" r="2.4" class="hole"/><circle cx="191" cy="474" r="2.4" class="hole"/><circle cx="209" cy="474" r="2.4" class="hole"/><circle cx="191" cy="490" r="2.4" class="hole"/><circle cx="209" cy="490" r="2.4" class="hole"/><g class="hl hl-cervical"><ellipse cx="200" cy="122" rx="38" ry="52" fill="url(#dye)"/><path d="M262 150L214 128" class="needle"/><circle cx="214" cy="128" r="1.8" class="tip"/><circle cx="213" cy="128" r="3" class="dot"/></g><g class="hl hl-shoulder"><ellipse cx="92" cy="184" rx="46" ry="46" fill="url(#dye)"/><path d="M40 142L84 177" class="needle"/><circle cx="84" cy="177" r="1.8" class="tip"/><circle cx="86" cy="179" r="4" class="dot"/></g><g class="hl hl-back"><ellipse cx="200" cy="388" rx="62" ry="80" fill="url(#dye)"/></g><g class="hl hl-facet"><ellipse cx="200" cy="414" rx="46" ry="48" fill="url(#dye)"/><circle cx="180.0" cy="396" r="3.4" class="dot"/><circle cx="220.0" cy="396" r="3.4" class="dot"/><circle cx="179.0" cy="417" r="3.4" class="dot"/><circle cx="221.0" cy="417" r="3.4" class="dot"/><circle cx="178.0" cy="438" r="3.4" class="dot"/><circle cx="222.0" cy="438" r="3.4" class="dot"/><path d="M272 452L222 414" class="needle"/><circle cx="222" cy="414" r="1.8" class="tip"/></g><g class="hl hl-prf"><ellipse cx="236" cy="405" rx="30" ry="30" fill="url(#dye)"/><path d="M286 450L232 408" class="needle"/><circle cx="232" cy="408" r="1.8" class="tip"/><circle cx="230" cy="406" r="9" class="pulse p1"/><circle cx="230" cy="406" r="9" class="pulse p2"/><circle cx="230" cy="406" r="9" class="pulse p3"/><path d="M214 398C238 404 256 424 270 470" class="nerve"/></g><g class="hl hl-rf"><ellipse cx="175" cy="396" rx="13" ry="13" fill="url(#dye)"/><path d="M135 430L175 396" class="needle"/><circle cx="175" cy="396" r="1.8" class="tip"/><circle cx="175" cy="396" r="3.6" class="dot"/><ellipse cx="174" cy="417" rx="13" ry="13" fill="url(#dye)"/><path d="M134 451L174 417" class="needle"/><circle cx="174" cy="417" r="1.8" class="tip"/><circle cx="174" cy="417" r="3.6" class="dot"/><ellipse cx="225" cy="396" rx="13" ry="13" fill="url(#dye)"/><path d="M265 430L225 396" class="needle"/><circle cx="225" cy="396" r="1.8" class="tip"/><circle cx="225" cy="396" r="3.6" class="dot"/><ellipse cx="226" cy="417" rx="13" ry="13" fill="url(#dye)"/><path d="M266 451L226 417" class="needle"/><circle cx="226" cy="417" r="1.8" class="tip"/><circle cx="226" cy="417" r="3.6" class="dot"/></g><g class="hl hl-epidural"><ellipse cx="200" cy="400" rx="24" ry="72" fill="url(#dye)"/><path d="M200 336V440" class="canal"/><path d="M244 428L202 398" class="needle"/><circle cx="202" cy="398" r="1.8" class="tip"/></g><g class="hl hl-si"><ellipse cx="176" cy="474" rx="26" ry="42" fill="url(#dye)"/><ellipse cx="224" cy="474" rx="26" ry="42" fill="url(#dye)"/><path d="M268 518L226 478" class="needle"/><circle cx="226" cy="478" r="1.8" class="tip"/><path d="M180 450L188 500M220 450L212 500" class="canal"/></g><g class="hl hl-acute"><ellipse cx="200" cy="300" rx="170" ry="270" fill="url(#dye)"/></g><g class="hl hl-regional"><g transform="matrix(1 0 0 1 0 0)"><path d="M189 112C160 135 130 150 106 176C88 205 78 270 66 340M189 124C165 145 136 165 112 190C98 220 90 270 80 332M189 134C170 160 140 180 118 196" class="nerve"/><path d="M184 366C165 400 140 460 134 522C128 555 118 578 112 598M186 390C160 430 120 470 108 540" class="nerve"/></g><g transform="matrix(-1 0 0 1 400 0)"><path d="M189 112C160 135 130 150 106 176C88 205 78 270 66 340M189 124C165 145 136 165 112 190C98 220 90 270 80 332M189 134C170 160 140 180 118 196" class="nerve"/><path d="M184 366C165 400 140 460 134 522C128 555 118 578 112 598M186 390C160 430 120 470 108 540" class="nerve"/></g><ellipse cx="136" cy="156" rx="24" ry="24" fill="url(#dye)"/><path d="M96 120L132 154" class="needle"/><circle cx="132" cy="154" r="1.8" class="tip"/></g></g>
+          </svg>
         </div>
-        <h3>Ethereum Analysis - 2026-03-09-00-00</h3>
-        <p>Ethereum price analysis: $1938, bearish trend with -6.47% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -6.47%
-            </span>
-            <a href="/articles/eth-usd-analysis-2026-03-09-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
+        <div class="captions"><span class="cap cap-cervical"><span lang="en">Neck (cervical spine)</span><span lang="ar">الرقبة (الفقرات العنقية)</span></span><span class="cap cap-shoulder"><span lang="en">Shoulder</span><span lang="ar">الكتف</span></span><span class="cap cap-back"><span lang="en">Back and lumbar spine</span><span lang="ar">الظهر والفقرات القطنية</span></span><span class="cap cap-facet"><span lang="en">Facet joint injection</span><span lang="ar">حقن المفاصل الوجيهية</span></span><span class="cap cap-prf"><span lang="en">Pulsed radiofrequency (PRF)</span><span lang="ar">التردد الحراري النبضي (PRF)</span></span><span class="cap cap-rf"><span lang="en">Radiofrequency ablation</span><span lang="ar">الكي بالتردد الحراري</span></span><span class="cap cap-epidural"><span lang="en">Epidural injection</span><span lang="ar">حقنة فوق الجافية (الإبيدورال)</span></span><span class="cap cap-si"><span lang="en">Sacroiliac joint</span><span lang="ar">المفصل العجزي الحرقفي</span></span><span class="cap cap-acute"><span lang="en">Acute pain management</span><span lang="ar">علاج الألم الحاد</span></span><span class="cap cap-regional"><span lang="en">Regional anesthesia</span><span lang="ar">التخدير الناحي</span></span></div>
+      </div>
+      <div class="steps">
+      <article class="step on" data-step="cervical">
+        <h3><span lang="en">Neck (cervical spine)</span><span lang="ar">الرقبة (الفقرات العنقية)</span></h3>
+        <p><span lang="en">Assessment and injection treatment for neck pain, including pain that spreads to the shoulder or arm.</span><span lang="ar">تقييم وعلاج آلام الرقبة بالحقن، بما فيها الألم الممتد إلى الكتف أو الذراع.</span></p>
+      </article>
+      <article class="step" data-step="shoulder">
+        <h3><span lang="en">Shoulder</span><span lang="ar">الكتف</span></h3>
+        <p><span lang="en">Injections for painful shoulder conditions, chosen after examining the joint and the tissues around it.</span><span lang="ar">حقن لحالات ألم الكتف، تُختار بعد فحص المفصل والأنسجة المحيطة به.</span></p>
+      </article>
+      <article class="step" data-step="back">
+        <h3><span lang="en">Back and lumbar spine</span><span lang="ar">الظهر والفقرات القطنية</span></h3>
+        <p><span lang="en">Finding the likely source of lower back pain, whether joint, disc or nerve, before choosing a treatment.</span><span lang="ar">تحديد المصدر المرجّح لألم أسفل الظهر، سواء كان المفصل أو الغضروف أو العصب، قبل اختيار العلاج.</span></p>
+      </article>
+      <article class="step" data-step="facet">
+        <h3><span lang="en">Facet joint injection</span><span lang="ar">حقن المفاصل الوجيهية</span></h3>
+        <p><span lang="en">Medicine placed at the small joints at the back of the spine, to help diagnose and relieve pain coming from them.</span><span lang="ar">حقن الدواء عند المفاصل الصغيرة خلف العمود الفقري للمساعدة في تشخيص الألم الصادر منها وتخفيفه.</span></p>
+      </article>
+      <article class="step" data-step="prf">
+        <h3><span lang="en">Pulsed radiofrequency (PRF)</span><span lang="ar">التردد الحراري النبضي (PRF)</span></h3>
+        <p><span lang="en">Short bursts of radiofrequency energy near a nerve, with pauses that keep the tissue temperature low.</span><span lang="ar">دفعات قصيرة من طاقة التردد الراديوي قرب العصب، تتخللها فترات توقف تُبقي حرارة النسيج منخفضة.</span></p>
+      </article>
+      <article class="step" data-step="rf">
+        <h3><span lang="en">Radiofrequency ablation</span><span lang="ar">الكي بالتردد الحراري</span></h3>
+        <p><span lang="en">Heat from a needle tip interrupts the small nerves that carry pain signals from a joint.</span><span lang="ar">حرارة من رأس الإبرة تقطع إشارات الألم في الأعصاب الدقيقة المغذية للمفصل.</span></p>
+      </article>
+      <article class="step" data-step="epidural">
+        <h3><span lang="en">Epidural injection</span><span lang="ar">حقنة فوق الجافية (الإبيدورال)</span></h3>
+        <p><span lang="en">Medicine delivered into the epidural space around irritated spinal nerves.</span><span lang="ar">إيصال الدواء إلى الحيز فوق الجافية حول الأعصاب الشوكية المتهيّجة.</span></p>
+      </article>
+      <article class="step" data-step="si">
+        <h3><span lang="en">Sacroiliac joint</span><span lang="ar">المفصل العجزي الحرقفي</span></h3>
+        <p><span lang="en">Injection at the joint between the spine and pelvis, a common and often missed source of low back and buttock pain.</span><span lang="ar">الحقن في المفصل الواصل بين العمود الفقري والحوض، وهو مصدر شائع وكثيراً ما يُغفل لألم أسفل الظهر والأرداف.</span></p>
+      </article>
+      <article class="step" data-step="acute">
+        <h3><span lang="en">Acute pain management</span><span lang="ar">علاج الألم الحاد</span></h3>
+        <p><span lang="en">Pain control around surgery and after injury, combining medicines and nerve blocks to suit each patient.</span><span lang="ar">السيطرة على الألم المرافق للعمليات والإصابات، بالجمع بين الأدوية وإحصار الأعصاب بما يناسب كل مريض.</span></p>
+      </article>
+      <article class="step" data-step="regional">
+        <h3><span lang="en">Regional anesthesia</span><span lang="ar">التخدير الناحي</span></h3>
+        <p><span lang="en">Numbing only the part of the body being operated on, using spinal, epidural or peripheral nerve blocks.</span><span lang="ar">تخدير الجزء المراد إجراء العملية عليه فقط، بالتخدير النصفي أو فوق الجافية أو إحصار الأعصاب الطرفية.</span></p>
+      </article>
+      </div>
     </div>
-</article>
-        <article class="article-card" data-date="2026-03-09T00:00:00.702Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 9</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Solana Analysis - 2026-03-09-00-00</h3>
-        <p>Solana price analysis: $81.67, bearish trend with -7.91% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -7.91%
-            </span>
-            <a href="/articles/sol-usd-analysis-2026-03-09-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2><span lang="en">About</span><span lang="ar">نبذة</span></h2>
+    <p><span lang="en">I am Mohammad Ibreighith (DrMSI), an anesthesia and intensive care specialist based in Salmiya, Kuwait, with fellowship training in regional anesthesia and acute pain.</span><span lang="ar">أنا محمد ابريغيث (DrMSI)، أخصائي تخدير وعناية مركزة في السالمية بالكويت، حاصل على زمالة في التخدير الناحي وعلاج الألم الحاد.</span></p>
+    <p><span lang="en">My work covers anesthesia and pain management, from nerve blocks around surgery to procedures for back, neck, joint and shoulder pain.</span><span lang="ar">يشمل عملي التخدير وعلاج الألم، من إحصار الأعصاب المرافق للعمليات إلى إجراءات آلام الظهر والرقبة والمفاصل والكتف.</span></p>
+    <p><a href="https://www.youtube.com/@anesthesiapain" target="_blank" rel="noopener"><span lang="en">Watch my anesthesia and pain channel on YouTube</span><span lang="ar">شاهد قناتي على يوتيوب عن التخدير وعلاج الألم</span></a></p>
+    <p><a href="/pain/"><span lang="en">Visit the Advanced Pain Management page</span><span lang="ar">زوروا صفحة مركز علاج الالم المتقدم</span></a></p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2><span lang="en">Get in touch</span><span lang="ar">تواصل معي</span></h2>
+      <p><span lang="en">Send a message on the Advanced Pain Management Facebook page, or follow me on LinkedIn, YouTube and Instagram. In an emergency, go to the nearest hospital or call 112.</span><span lang="ar">أرسل رسالة عبر صفحة مركز علاج الالم المتقدم على فيسبوك، أو تابعني على لينكدإن ويوتيوب وإنستغرام. في الحالات الطارئة توجّه إلى أقرب مستشفى أو اتصل على 112.</span></p>
+      <div class="actions"><a class="btn" href="https://www.facebook.com/AdvancedPainMGC" target="_blank" rel="noopener"><span lang="en">Message on Facebook</span><span lang="ar">راسلني على فيسبوك</span></a><a class="btn alt" href="https://www.linkedin.com/in/drmsi/" target="_blank" rel="noopener"><span lang="en">LinkedIn profile</span><span lang="ar">الملف على لينكدإن</span></a><a class="btn alt" href="https://www.youtube.com/@anesthesiapain" target="_blank" rel="noopener"><span lang="en">YouTube channel</span><span lang="ar">قناة يوتيوب</span></a><a class="btn alt" href="https://www.instagram.com/drmsi" target="_blank" rel="noopener"><span lang="en">Instagram @drmsi</span><span lang="ar">إنستغرام @drmsi</span></a></div>
     </div>
-</article>
-        <article class="article-card" data-date="2026-03-09T00:00:00.702Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 9</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Ripple Analysis - 2026-03-09-00-00</h3>
-        <p>Ripple price analysis: $1.34, bearish trend with -4.33% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -4.33%
-            </span>
-            <a href="/articles/xrp-usd-analysis-2026-03-09-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-        <article class="article-card" data-date="2026-03-08T00:00:01.899Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 8</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Bitcoin Analysis - 2026-03-08-00-00</h3>
-        <p>Bitcoin price analysis: $67268, bearish trend with -7.49% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -7.49%
-            </span>
-            <a href="/articles/btc-usd-analysis-2026-03-08-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-        <article class="article-card" data-date="2026-03-08T00:00:01.899Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 8</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Ethereum Analysis - 2026-03-08-00-00</h3>
-        <p>Ethereum price analysis: $1969, bearish trend with -7.39% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -7.39%
-            </span>
-            <a href="/articles/eth-usd-analysis-2026-03-08-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-        <article class="article-card" data-date="2026-03-08T00:00:01.900Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 8</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Solana Analysis - 2026-03-08-00-00</h3>
-        <p>Solana price analysis: $83.17, bearish trend with -8.44% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -8.44%
-            </span>
-            <a href="/articles/sol-usd-analysis-2026-03-08-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-        <article class="article-card" data-date="2026-03-08T00:00:01.900Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 8</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Ripple Analysis - 2026-03-08-00-00</h3>
-        <p>Ripple price analysis: $1.36, bearish trend with -5.17% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -5.17%
-            </span>
-            <a href="/articles/xrp-usd-analysis-2026-03-08-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-        <article class="article-card" data-date="2026-03-07T00:00:01.333Z">
-    <div class="article-image"><span style="font-size: 3rem;">₿</span></div>
-    <div class="article-content">
-        <div class="article-meta">
-            <span>📅 Mar 7</span>
-            <span>🏷️ Cryptocurrency</span>
-        </div>
-        <h3>Bitcoin Analysis - 2026-03-07-00-00</h3>
-        <p>Bitcoin price analysis: $68106, bearish trend with -0.28% change....</p>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
-            <span style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-size: 13px;">
-                📉 -0.28%
-            </span>
-            <a href="/articles/btc-usd-analysis-2026-03-07-00-00.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Read Analysis →</a>
-        </div>
-    </div>
-</article>
-      </div><!-- articlesGrid -->
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://apps.apple.com/tt/developer/mohammad-ibreighith/id911144500" target="_blank" rel="noopener"><span lang="en">My apps on the App Store</span><span lang="ar">تطبيقاتي على App Store</span></a>
+      <a href="https://play.google.com/store/apps/dev?id=7509485406304298835" target="_blank" rel="noopener"><span lang="en">My apps on Google Play</span><span lang="ar">تطبيقاتي على Google Play</span></a>
+      <a href="/policy.html"><span lang="en">Privacy policy</span><span lang="ar">سياسة الخصوصية</span></a>
+    </nav>
+    <p><span lang="en">This page is general information, not medical advice. Which treatment suits you, if any, depends on a consultation.</span><span lang="ar">هذه الصفحة للمعلومات العامة وليست استشارة طبية. اختيار العلاج المناسب، إن لزم، يتم بعد الاستشارة.</span></p>
+    <p>&copy; 2026 DrMSI</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, screen = document.getElementById('screen'),
+      stage = document.getElementById('stage'), steps = [].slice.call(document.querySelectorAll('.step'));
+  var titles = { en: 'Dr. Mohammad Ibreighith | Anesthesia, ICU and Pain', ar: 'د. محمد ابريغيث | التخدير والعناية المركزة وعلاج الألم' };
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = titles[l];
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var asked = new URLSearchParams(location.search).get('lang');
+  setLang((asked || saved) === 'ar' ? 'ar' : 'en');
+  document.getElementById('lang').addEventListener('click', function () { setLang(root.lang === 'ar' ? 'en' : 'ar'); });
 
-            <button class="load-more-btn" id="loadMoreBtn">Load More Articles</button>
-        </div>
-		
-		  
-    </section>
-	
-
-    <!-- Banner Section -->
-    <section>
-        <div class="container">
-          <center>
-          <a href="https://one.justmarkets.link/a/ffrhc0iuso" referrerpolicy="no-referrer-when-downgrade"><img src="images/jmbanner.jpg" style="max-width: 1024	px; width: 100%; height: auto;" /></a>
-          </center>
-        </div>
-    </section>
-	
-
-    <!-- Education Section -->
-    <section class="education-section" id="education">
-        <div class="container">
-            <h2 class="section-title">Trading Education</h2>
-            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">
-                Start your trading journey with our curated educational resources
-            </p>
-
-            <div class="education-categories">
-                <!-- Books Section -->
-                <div class="education-card">
-                    <h3>📚 Recommended Books</h3>
-                    <ul class="resource-list">
-                        <li><a href="#" target="_blank">📖 Technical Analysis of Financial Markets</a></li>
-                        <li><a href="#" target="_blank">📖 Trading in the Zone - Mark Douglas</a></li>
-                        <li><a href="#" target="_blank">📖 Japanese Candlestick Charting</a></li>
-                        <li><a href="#" target="_blank">📖 Market Wizards - Jack Schwager</a></li>
-                        <li><a href="#" target="_blank">📖 The Intelligent Investor</a></li>
-                    </ul>
-                </div>
-
-                <!-- PDF Resources -->
-                <div class="education-card">
-                    <h3>📄 Free PDF Guides</h3>
-                    <ul class="resource-list">
-                        <li><a href="#" download>📥 Forex Trading Basics (PDF)</a></li>
-                        <li><a href="#" download>📥 Risk Management Guide (PDF)</a></li>
-                        <li><a href="#" download>📥 Candlestick Patterns Cheat Sheet</a></li>
-                        <li><a href="#" download>📥 Trading Psychology Guide</a></li>
-                        <li><a href="#" download>📥 Technical Indicators Explained</a></li>
-                    </ul>
-                </div>
-
-                <!-- YouTube Channels -->
-                <div class="education-card">
-                    <h3>🎥 YouTube Channels</h3>
-                    <ul class="resource-list">
-                        <li><a href="https://youtube.com" target="_blank">▶️ The Trading Channel</a></li>
-                        <li><a href="https://youtube.com" target="_blank">▶️ Forex School Online</a></li>
-                        <li><a href="https://youtube.com" target="_blank">▶️ Rayner Teo Trading</a></li>
-                        <li><a href="https://youtube.com" target="_blank">▶️ No Nonsense Forex</a></li>
-                        <li><a href="https://youtube.com" target="_blank">▶️ The Chart Guys</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Us Section -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <h2 class="section-title">About <span style="color: var(--accent-gold);">Us</span></h2>
-            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">
-                DrMSI empowers your journey with curated knowledge and expert guidance across finance, health, and exploration.
-            </p>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="images/about-img.png" alt="About DrMSI">
-                </div>
-                <div class="about-text">
-                    <h3>We Are All DrMSI</h3>
-                    <p>Explore, learn, and thrive with DrMSI, your one-stop shop for personal growth.</p>
-                    <p>We provide a wealth of curated content and expert support across various aspects of your life:</p>
-                    <p><strong>Master your finances:</strong> Gain insights from market analysis and explore business ideas to fuel your success.</p>
-                    <p><strong>Prioritize your health:</strong> Connect with experts and access valuable resources to achieve optimal well-being.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NFT Market Section -->
-    <section class="nft-section" id="nft">
-        <div class="container">
-            <h2 class="section-title">DrMSI NFT <span style="color: var(--accent-gold);">Market</span></h2>
-            <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
-                Collect, create, and connect. DRMSI NFT Marketplace empowers you to buy, sell, and mint unique digital assets. Join a thriving community of creators and collectors.
-            </p>
-
-            <center>
-                <a href="https://www.binance.com/en/nft/my-nfts/collected/drmsi-962360a9eb4143c08addef6f254406db" class="view-all-btn" target="_blank">
-                    View All NFT Collection
-                </a>
-            </center>
-
-            <div class="nft-grid">
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765353" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712780182157_t3lgx46rltf14d1c2kivmq7a3ncl5yqb.jpeg" alt="Geo Eagle logo">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>Geo Eagle Logo</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>An eagle in geometric style, facing forward with wings outstretched...</p>
-                    </div>
-                </div>
-
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765365" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712811623198_s8v4lu2d3ol72tkmp4m3ymkvxv06av7i.jpeg" alt="The Perilous Crossing">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>The Perilous Crossing</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>A daring voyage in cubist style, ship navigating treacherous passage...</p>
-                    </div>
-                </div>
-
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765364" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712810748728_m2fe0rqncypc7l2e7qdd83lvgg0bv7ll.jpeg" alt="The Glowing Olive Lamp">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>The Glowing Olive Lamp</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>A lamp trapped within a bottle, reimagined in cubist style...</p>
-                    </div>
-                </div>
-
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765363" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712809896715_eewhbiv6rkt3ktqpzgi0o0bay0x7dmmw.jpeg" alt="Cubist Cat Chaos">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>Cubist Cat Chaos</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>Playful battle between two cats in cubist style...</p>
-                    </div>
-                </div>
-
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765362" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712809206435_s9yhlv1gne6qmc032pdvd4yzp13pm2b3.jpeg" alt="Majestic Whale">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>Majestic Whale</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>A majestic creature reimagined in fresh, fragmented perspective...</p>
-                    </div>
-                </div>
-
-                <div class="nft-card">
-                    <a href="https://www.binance.com/en/nft/item/89765358" target="_blank">
-                        <div class="nft-image">
-                            <img src="https://public.nftstatic.com/static/nft/res/nft-cex/S3/1712795351490_w8bdh29hw2aej4p79p7xzryab3fn6cau.jpeg" alt="Al-Aqsa Mosque">
-                        </div>
-                    </a>
-                    <div class="nft-details">
-                        <h4>Al-Aqsa Mosque</h4>
-                        <p class="nft-author">DrMSI</p>
-                        <p>Al-Aqsa Mosque in cubist style with olive trees...</p>
-                    </div>
-                </div>
-            </div>
-
-            <center>
-                <a href="https://www.binance.com/en/nft/my-nfts/collected/drmsi-962360a9eb4143c08addef6f254406db" class="view-all-btn" target="_blank">
-                    View All DrMSI Market Listing
-                </a>
-            </center>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>DRMSI</h4>
-                    <p style="color: var(--text-secondary);">Your all-in-one guide to success. Explore curated insights on investments, business ideas, health, and more. Empower yourself, transform your life.</p>
-                    <div class="social-links" style="margin-top: 1rem;">
-                        <a href="https://fb.com/drmsi86" target="_blank" title="Facebook">📘</a>
-                        <a href="https://x.com/drmsi86" target="_blank" title="Twitter">𝕏</a>
-                        <a href="https://www.linkedin.com/in/drmsi/" target="_blank" title="LinkedIn">💼</a>
-                        <a href="https://www.instagram.com/drmsi" target="_blank" title="Instagram">📷</a>
-                        <a href="https://www.youtube.com/@drmsi86" target="_blank" title="YouTube">▶</a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#analysis">Market Analysis</a></li>
-                        <li><a href="#education">Education</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Resources</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Trading Signals</a></li>
-                        <li><a href="#">Market News</a></li>
-                        <li><a href="#">Economic Calendar</a></li>
-                        <li><a href="#">Trading Tools</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">Terms of Service</a></li>
-                        <li><a href="/policy.html">Privacy Policy</a></li>
-                        <li><a href="#">Risk Disclosure</a></li>
-                        <li><a href="#">Disclaimer</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2025 DRMSI. All rights reserved. Trading involves substantial risk of loss.</p>
-            </div>
-        </div>
-    </footer>
-
-
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script>
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Article Loading with jQuery
-        let allArticleFiles = [];
-        let currentIndex = 4; // Start after the 4 initially displayed articles
-        const articlesPerPage = 3;
-
-        // Fetch list of articles from GitHub API
-        $.ajax({
-            url: 'https://api.github.com/repos/drmsi/drmsi.com/contents/articles',
-            dataType: 'json',
-            success: function(files) {
-                // Filter HTML files and sort by name (which includes date)
-                allArticleFiles = files
-                    .filter(file => file.name.endsWith('.html'))
-                    .sort((a, b) => b.name.localeCompare(a.name)); // Reverse alphabetical = newest first
-
-                // Check if there are more articles to load
-                if (currentIndex >= allArticleFiles.length) {
-                    $('#loadMoreBtn').hide();
-                }
-            },
-            error: function() {
-                console.error('Failed to load articles from GitHub');
-                $('#loadMoreBtn').hide();
-            }
-        });
-
-        // Load More Button functionality
-        $('#loadMoreBtn').on('click', function() {
-            const $btn = $(this);
-            const articlesGrid = $('#articlesGrid');
-
-            // Show loading state
-            $btn.text('Loading...').prop('disabled', true);
-
-            // Get next batch of articles
-            const nextArticles = allArticleFiles.slice(currentIndex, currentIndex + articlesPerPage);
-
-            // Load each article HTML
-            let loadedCount = 0;
-            nextArticles.forEach(file => {
-                $.ajax({
-                    url: `/articles/${file.name}`,
-                    dataType: 'html',
-                    success: function(html) {
-                        // Parse the HTML to extract article content
-                        const $html = $('<div>').html(html);
-
-                        // Extract article metadata and content
-                        const title = $html.find('h1').first().text() || file.name.replace('.html', '');
-                        const articleMeta = $html.find('.article-meta').first().html() || '';
-                        const articleContent = $html.find('article').first().html() || '';
-
-                        // Extract date from filename for sorting
-                        const dateMatch = file.name.match(/(\d{4})-(\d{2})-(\d{2})/);
-                        const timestamp = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : '';
-
-                        // Create article card with full content
-                        const articleCard = `
-                            <article class="article-card" data-date="${timestamp}" style="grid-column: 1 / -1; max-width: 100%;">
-                                <div class="article-content" style="padding: 2rem;">
-                                    ${articleContent}
-                                </div>
-                            </article>
-                        `;
-
-                        articlesGrid.append(articleCard);
-
-                        loadedCount++;
-                        if (loadedCount === nextArticles.length) {
-                            // All articles loaded
-                            currentIndex += articlesPerPage;
-
-                            // Reset button state
-                            if (currentIndex >= allArticleFiles.length) {
-                                $btn.fadeOut();
-                            } else {
-                                $btn.text('Load More Articles').prop('disabled', false);
-                            }
-                        }
-                    },
-                    error: function() {
-                        console.error('Failed to load article:', file.name);
-                        loadedCount++;
-                        if (loadedCount === nextArticles.length) {
-                            $btn.text('Load More Articles').prop('disabled', false);
-                        }
-                    }
-                });
-            });
-
-            // If no articles to load
-            if (nextArticles.length === 0) {
-                $btn.fadeOut();
-            }
-        });
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
-
-    <!-- Cookie Consent Script -->
-    <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
-    <script>
-    window.addEventListener('load', function() {
-      window.cookieconsent.initialise({
-        "palette": {
-          "popup": {
-            "background": "#1a1a1a",
-            "text": "#ffffff"
-          },
-          "button": {
-            "background": "#fbbf24",
-            "text": "#0f0f0f"
-          }
-        },
-        "type": "opt-in",
-        "content": {
-          "message": "We use cookies and similar technologies to provide the best experience on our website, including analytics.",
-          "dismiss": "Decline",
-          "allow": "Accept All",
-          "link": "Learn more",
-          "href": "/policy.html",
-          "policy": "Cookie Policy"
-        },
-        onStatusChange: function(status) {
-          if (this.hasConsented()) {
-            // User accepted - grant consent
-            gtag('consent', 'update', {
-              'ad_storage': 'granted',
-              'ad_user_data': 'granted',
-              'ad_personalization': 'granted',
-              'analytics_storage': 'granted'
-            });
-          } else {
-            // User declined - keep consent denied
-            gtag('consent', 'update', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied'
-            });
-          }
-        },
-        onInitialise: function(status) {
-          if (this.hasConsented()) {
-            // User previously accepted
-            gtag('consent', 'update', {
-              'ad_storage': 'granted',
-              'ad_user_data': 'granted',
-              'ad_personalization': 'granted',
-              'analytics_storage': 'granted'
-            });
-          }
-        }
-      });
+  // The active treatment is the last one whose top has passed the reading line.
+  var queued = false;
+  function update() {
+    queued = false;
+    var narrow = window.matchMedia('(max-width:820px)').matches;
+    var line = narrow ? stage.getBoundingClientRect().height + window.innerHeight * 0.2 : window.innerHeight * 0.6;
+    var active = steps[0];
+    steps.forEach(function (s) {
+      var probe = s.getBoundingClientRect().top + (narrow ? 0 : s.offsetHeight * 0.3);
+      if (probe < line) active = s;
     });
-    </script>
-
+    steps.forEach(function (s) { s.classList.toggle('on', s === active); });
+    screen.setAttribute('data-step', active.getAttribute('data-step'));
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
 </body>
 </html>
