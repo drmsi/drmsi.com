@@ -50,6 +50,10 @@ html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.35}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;list-style:none}
 .tags li{border:1.5px solid var(--sea);color:var(--sea);border-radius:99px;padding:4px 14px;font-size:.95rem}
 .sabout{padding-block:64px}
+.appcard{display:flex;gap:20px;align-items:flex-start;margin-top:18px}
+.appcard img{width:96px;height:96px;border-radius:22px;flex:none}
+.note{font-size:.9rem;color:#9aa3c8}
+@media(max-width:560px){.appcard{flex-direction:column}}
 footer{border-top:1px solid var(--deep);padding-block:32px;font-size:.95rem}
 footer nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:14px}
 footer .store{display:block;line-height:0}
@@ -87,11 +91,27 @@ footer p{margin-top:6px;color:#9aa3c8}
     <div class="actions"><a class="btn" href="https://brinkdrop.com" target="_blank" rel="noopener">brinkdrop.com</a></div>
   </div></section>
 
+
+  <section class="wrap sabout" id="apps">
+    <h2><span lang="en">Also from DrMSI: AhlamShamel</span><span lang="ar">ومن DrMSI أيضًا: تفسير الأحلام الشامل</span></h2>
+    <div class="appcard">
+      <img src="/images/ahlamshamel.png" width="96" height="96" alt="">
+      <div>
+        <p><span lang="en">A dream interpretation app. Write your dream in your own words and get an interpretation based on classical books, with follow-up questions. Browse the full dictionary offline, with the interpretations of Ibn Sirin, al-Nabulsi, Ibn Shahin, al-Zahiri, al-Ahsa'i, Imam al-Sadiq and others. Arabic and English, free to use.</span><span lang="ar">تطبيق لتفسير الأحلام. اكتب حلمك بكلماتك واحصل على تفسير مستند إلى الكتب الكلاسيكية مع إمكانية طرح أسئلة إضافية. تصفّح قاموس الأحلام كاملًا بدون إنترنت، بتفسيرات ابن سيرين والنابلسي وابن شاهين والظاهري والأحسائي والإمام الصادق وغيرهم. بالعربية والإنجليزية، ومجاني الاستخدام.</span></p>
+        <p class="note"><span lang="en">Interpretations are for information and entertainment, not religious, psychological or medical advice.</span><span lang="ar">التفسيرات للمعلومات والترفيه، وليست نصيحة دينية أو نفسية أو طبية.</span></p>
+        <div class="actions">
+          <a class="btn" href="https://ahlamshamel.com" target="_blank" rel="noopener">ahlamshamel.com</a>
+          <a class="btn alt" href="https://apps.apple.com/app/id911751579" target="_blank" rel="noopener">App Store</a>
+          <a class="btn alt" href="https://play.google.com/store/apps/details?id=bz.ddd.ahlam" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap sabout" id="about">
     <h2><span lang="en">About</span><span lang="ar">نبذة</span></h2>
-    <p><span lang="en">DrMSI is led by Dr. Mohammad S. Ibreighith, who also works as an anesthesia and ICU specialist. He is also the developer behind ahlamshamel.com.</span><span lang="ar">يقود DrMSI د. محمد س. ابريغيث، وهو أيضًا أخصائي تخدير وعناية مركزة، ومطوّر موقع ahlamshamel.com.</span></p>
+    <p><span lang="en">DrMSI is led by Dr. Mohammad S. Ibreighith, who also works as an anesthesia and ICU specialist. He is also the developer behind AhlamShamel.</span><span lang="ar">يقود DrMSI د. محمد س. ابريغيث، وهو أيضًا أخصائي تخدير وعناية مركزة، ومطوّر تطبيق تفسير الأحلام الشامل.</span></p>
     <div class="actions">
-      <a class="btn alt" href="https://ahlamshamel.com" target="_blank" rel="noopener">ahlamshamel.com</a>
       <a class="btn alt" href="https://www.youtube.com/@drmsi_com" target="_blank" rel="noopener"><span lang="en">YouTube</span><span lang="ar">يوتيوب</span></a>
       <a class="btn alt" href="https://www.instagram.com/drmsi" target="_blank" rel="noopener">Instagram</a>
       <a class="btn alt" href="https://www.linkedin.com/in/drmsi/" target="_blank" rel="noopener">LinkedIn</a>
