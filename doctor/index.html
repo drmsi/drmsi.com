@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mohammad Ibreighith | Anesthesia, ICU and Pain</title>
+<meta name="description" content="Dr. Mohammad (DrMSI) Ibreighith, Anesthesia and ICU Specialist in Amman, Jordan. Regional anesthesia, acute pain and pain management procedures.">
+<link rel="canonical" href="https://drmsi.com/doctor/">
+<link rel="icon" href="/images/favicon.png">
+<meta property="og:title" content="Dr. Mohammad (DrMSI) Ibreighith">
+<meta property="og:description" content="Anesthesia and ICU Specialist. Regional anesthesia and pain management.">
+<meta property="og:image" content="https://drmsi.com/images/doctor.jpg">
+<meta property="og:url" content="https://drmsi.com/doctor/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--film:#0c1a22;--bone:#cfe2e8;--dye:#ffb14a;--paper:#eef3f3;--ink:#12303a;--scrub:#0d655f}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+html[lang="en"] [lang="ar"],html[lang="ar"] [lang="en"]{display:none!important}
+a{color:var(--scrub)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--dye);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.brand{font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+.lang{font:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:4px 16px;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:48px 80px}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.35}
+.role{font-size:clamp(1.15rem,2.2vw,1.45rem);margin-top:20px;max-width:30em;line-height:1.45}
+.where{margin-top:14px;color:#46636d}
+.where p+p{margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;background:var(--scrub);color:#fff;text-decoration:none;font-weight:500;border:1.5px solid var(--scrub)}
+.btn.alt{background:none;color:var(--scrub)}
+.portrait{width:100%;height:auto;max-width:420px;justify-self:end;border-radius:28px}
+.story{background:var(--film);color:var(--bone);padding-block:80px 0}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.story .intro p{margin-top:12px;max-width:36em;color:#97b1ba}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;align-self:start}
+.screen{width:min(100%,58svh);aspect-ratio:2/3;max-height:84svh;border-radius:50% / 34%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#213b47 0,#122530 55%,#08131a 100%);box-shadow:inset 0 0 60px #000a,0 0 0 1px #2b4752}
+.screen svg{width:100%;height:100%;display:block}
+.cam{transform-origin:0 0;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.bone{fill:#cfe2e81f;stroke:#cfe2e8a6;stroke-width:1}
+.flat{fill:#cfe2e812;stroke:#cfe2e85c;stroke-width:1}
+.long{fill:none;stroke:#cfe2e838;stroke-width:11;stroke-linecap:round}
+.long.thin{stroke-width:6}
+.rib{fill:none;stroke:#cfe2e824;stroke-width:4;stroke-linecap:round}
+.proc{fill:none;stroke:#cfe2e870;stroke-width:2;stroke-linecap:round}
+.spin{fill:#cfe2e855}
+.hole{fill:#08131a}
+.hl{opacity:0;transition:opacity .5s}
+.dot{fill:var(--dye)}
+.needle{stroke:#fff;stroke-width:1.3;stroke-linecap:round}
+.tip{fill:#fff}
+.nerve{fill:none;stroke:var(--dye);stroke-width:2.2;stroke-linecap:round}
+.beam{fill:#cfe2e826}
+.scope{fill:none;stroke:var(--dye);stroke-width:1.4;stroke-linecap:round}
+.probe{fill:#cfe2e8}
+.canal{fill:none;stroke:var(--dye);stroke-width:5;stroke-linecap:round;opacity:.8}
+.pulse{fill:none;stroke:var(--dye);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.p2{animation-delay:.6s}.p3{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+.captions{display:grid;text-align:center;color:var(--dye);font-weight:500}
+.cap{grid-area:1/1;opacity:0;transition:opacity .3s}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.4;transition:opacity .4s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;font-weight:600;color:#fff}
+.step p{margin-top:14px;font-size:1.1rem;max-width:30em}
+.about{padding-block:88px}
+.ad{margin:40px auto;padding:0 24px;text-align:center}
+.ad p{font-size:.8rem;color:#46636d;margin-bottom:6px}
+.ad-banner{max-width:776px}
+.ad-square{max-width:384px}
+.ad:has(ins[data-ad-status="unfilled"]){display:none}
+.about p{margin-top:18px;max-width:36em;font-size:1.1rem}
+.contact{background:var(--scrub);color:#fff;padding-block:72px}
+.contact p{margin-top:12px;max-width:34em}
+.contact .btn{background:#fff;color:var(--scrub);border-color:#fff}
+.contact .btn.alt{background:none;color:#fff}
+footer{padding-block:36px;font-size:.92rem;color:#46636d}
+footer nav{flex-wrap:wrap;margin-bottom:14px}
+footer nav a{color:var(--ink)}
+footer .store{display:block;line-height:0}
+footer .store img{width:48px;height:48px;object-fit:contain;border-radius:11px}
+@media (max-width:820px){
+  header nav a{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding-block:8px 56px}
+  .portrait{order:-1;justify-self:center;max-width:290px}
+  .story{padding-top:56px}
+  .cols{display:block}
+  .stage{height:56svh;background:var(--film);z-index:2;justify-content:flex-end;padding-block:8px 10px;gap:6px}
+  .screen{width:auto;height:calc(56svh - 56px);aspect-ratio:4/5;border-radius:44% / 34%}
+  .step{min-height:44svh;justify-content:flex-start;padding-top:18px}
+  .steps{padding-bottom:12svh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cam,.hl,.cap,.step{transition:none}
+  .pulse{animation:none;opacity:.7}
+  .p2,.p3{display:none}
+}
+.screen[data-step="cervical"] .cam{transform:translate(-300px,-12px) scale(2.5)}
+.screen[data-step="cervical"] .hl-cervical,.screen[data-step="cervical"] .cap-cervical{opacity:1}
+.screen[data-step="shoulder"] .cam{transform:translate(-40px,-144px) scale(2.4)}
+.screen[data-step="shoulder"] .hl-shoulder,.screen[data-step="shoulder"] .cap-shoulder{opacity:1}
+.screen[data-step="back"] .cam{transform:translate(-180px,-437px) scale(1.9)}
+.screen[data-step="back"] .hl-back,.screen[data-step="back"] .cap-back{opacity:1}
+.screen[data-step="facet"] .cam{transform:translate(-382px,-859px) scale(2.8)}
+.screen[data-step="facet"] .hl-facet,.screen[data-step="facet"] .cap-facet{opacity:1}
+.screen[data-step="prf"] .cam{transform:translate(-455px,-876px) scale(2.8)}
+.screen[data-step="prf"] .hl-prf,.screen[data-step="prf"] .cap-prf{opacity:1}
+.screen[data-step="rf"] .cam{transform:translate(-340px,-812px) scale(2.7)}
+.screen[data-step="rf"] .hl-rf,.screen[data-step="rf"] .cap-rf{opacity:1}
+.screen[data-step="epidural"] .cam{transform:translate(-336px,-724px) scale(2.6)}
+.screen[data-step="epidural"] .hl-epidural,.screen[data-step="epidural"] .cap-epidural{opacity:1}
+.screen[data-step="si"] .cam{transform:translate(-320px,-895px) scale(2.5)}
+.screen[data-step="si"] .hl-si,.screen[data-step="si"] .cap-si{opacity:1}
+.screen[data-step="knee"] .cam{transform:translate(-126px,-1460px) scale(1.6)}
+.screen[data-step="knee"] .hl-knee,.screen[data-step="knee"] .cap-knee{opacity:1}
+.screen[data-step="genicular"] .cam{transform:translate(-100px,-1350px) scale(1.5)}
+.screen[data-step="genicular"] .hl-genicular,.screen[data-step="genicular"] .cap-genicular{opacity:1}
+.screen[data-step="chronic"] .cam{transform:translate(0px,0px) scale(1)}
+.screen[data-step="chronic"] .hl-chronic,.screen[data-step="chronic"] .cap-chronic{opacity:1}
+.screen[data-step="guidance"] .cam{transform:translate(-227px,-670px) scale(2.4)}
+.screen[data-step="guidance"] .hl-guidance,.screen[data-step="guidance"] .cap-guidance{opacity:1}
+.screen[data-step="acute"] .cam{transform:translate(0px,0px) scale(1)}
+.screen[data-step="acute"] .hl-acute,.screen[data-step="acute"] .cap-acute{opacity:1}
+.screen[data-step="regional"] .cam{transform:translate(0px,0px) scale(1)}
+.screen[data-step="regional"] .hl-regional,.screen[data-step="regional"] .cap-regional{opacity:1}
+
+footer .store.epic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:11px;background:#121212;color:#fff;font:600 .8rem/1 "IBM Plex Sans",sans-serif;text-decoration:none}
+</style>
+<script data-ad-client="ca-pub-8234881172646345" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">DrMSI</a>
+    <nav>
+      <a href="#treatments"><span lang="en">Treatments</span><span lang="ar">العلاجات</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="ar">نبذة</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="ar">تواصل</span></a>
+      <a href="/studio/"><span lang="en">Game developer</span><span lang="ar">مطور ألعاب</span></a>
+      <button class="lang" id="lang" type="button"><span lang="en">العربية</span><span lang="ar">English</span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1><span lang="en">Dr. Mohammad Ibreighith</span><span lang="ar">د. محمد ابريغيث</span></h1>
+      <p class="role"><span lang="en">Anesthesia &amp; ICU Specialist, fellowship-trained in regional anesthesia and acute pain</span><span lang="ar">أخصائي التخدير والعناية المركزة، حاصل على زمالة في التخدير الناحي وعلاج الألم الحاد</span></p>
+      <div class="where"><p><span lang="en">The European Society of Regional Anaesthesia &amp; Pain Therapy</span><span lang="ar">الجمعية الأوروبية للتخدير الناحي وعلاج الألم</span></p><p><span lang="en">Amman, Jordan</span><span lang="ar">عمّان، الأردن</span></p></div>
+      <div class="actions">
+        <a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="ar">تواصل معي</span></a>
+        <a class="btn alt" href="#treatments"><span lang="en">See treatments</span><span lang="ar">استعرض العلاجات</span></a>
+      </div>
+    </div>
+    <img class="portrait" src="/images/doctor.jpg" width="900" height="1034" alt="Dr. Mohammad Ibreighith">
+  </section>
+
+  <section class="story" id="treatments">
+    <div class="wrap intro">
+      <h2><span lang="en">Where does it hurt?</span><span lang="ar">أين موضع الألم؟</span></h2>
+      <p><span lang="en">Scroll to see each treatment and the area it targets. The drawings show the body from behind and the knee from the front, as illustrations only.</span><span lang="ar">مرّر للأسفل لترى كل علاج والمنطقة المستهدفة. الرسوم تُظهر الجسم من الخلف والركبة من الأمام، وهي للتوضيح فقط.</span></p>
+    </div>
+    <div class="wrap cols">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="screen" id="screen" data-step="cervical">
+          <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+            <defs><radialGradient id="dye"><stop offset="0" stop-color="#ffb14a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient></defs>
+            <g class="cam"><path d="M181 950C184 1010 180 1045 152 1068C138 1084 142 1108 164 1112C180 1114 190 1104 200 1098C210 1104 220 1114 236 1112C258 1108 262 1084 248 1068C220 1045 216 1010 219 950" class="bone"/><path d="M148 1134C170 1124 188 1128 200 1134C212 1128 230 1124 252 1134C250 1154 228 1166 221 1190C216 1215 218 1240 219 1270H183C184 1240 186 1215 179 1190C172 1166 150 1154 148 1134Z" class="bone"/><path d="M258 1150C268 1154 266 1168 260 1174L250 1270" class="long thin"/><ellipse cx="200" cy="1082" rx="25" ry="29" class="flat"/><ellipse cx="200" cy="50" rx="33" ry="38" class="flat"/><path d="M176 74Q200 92 224 74" class="proc"/><path d="M184 164.0C153 156.0 130 174.0 136 194.0" class="rib"/><path d="M216 164.0C247 156.0 270 174.0 264 194.0" class="rib"/><path d="M184 178.6C150 170.6 125 188.6 131 208.6" class="rib"/><path d="M216 178.6C250 170.6 275 188.6 269 208.6" class="rib"/><path d="M184 193.2C147 185.2 120 203.2 126 223.2" class="rib"/><path d="M216 193.2C253 185.2 280 203.2 274 223.2" class="rib"/><path d="M184 207.8C144 199.8 115 217.8 121 237.8" class="rib"/><path d="M216 207.8C256 199.8 285 217.8 279 237.8" class="rib"/><path d="M184 222.4C141 214.4 110 232.4 116 252.4" class="rib"/><path d="M216 222.4C259 214.4 290 232.4 284 252.4" class="rib"/><path d="M184 237.0C138 229.0 105 247.0 111 267.0" class="rib"/><path d="M216 237.0C262 229.0 295 247.0 289 267.0" class="rib"/><path d="M184 251.6C135 243.6 100 261.6 106 281.6" class="rib"/><path d="M216 251.6C265 243.6 300 261.6 294 281.6" class="rib"/><path d="M184 266.2C135 258.2 100 276.2 106 296.2" class="rib"/><path d="M216 266.2C265 258.2 300 276.2 294 296.2" class="rib"/><path d="M184 280.8C140 272.8 109 290.8 115 310.8" class="rib"/><path d="M216 280.8C260 272.8 291 290.8 285 310.8" class="rib"/><path d="M184 295.4C146 287.4 118 305.4 124 325.4" class="rib"/><path d="M216 295.4C254 287.4 282 305.4 276 325.4" class="rib"/><path d="M178 160C150 150 126 148 104 162" class="long thin"/><path d="M112 172L162 186L140 262C130 240 118 205 112 172Z" class="flat"/><circle cx="92" cy="184" r="17" class="bone"/><path d="M88 198C78 245 70 290 64 335" class="long"/><path d="M180 450C158 420 112 420 100 456C94 488 122 512 148 520C166 526 178 540 192 536L184 508Z" class="flat"/><circle cx="132" cy="524" r="17" class="bone"/><path d="M126 538C120 555 112 575 108 598" class="long"/><g transform="matrix(-1 0 0 1 400 0)"><path d="M178 160C150 150 126 148 104 162" class="long thin"/><path d="M112 172L162 186L140 262C130 240 118 205 112 172Z" class="flat"/><circle cx="92" cy="184" r="17" class="bone"/><path d="M88 198C78 245 70 290 64 335" class="long"/><path d="M180 450C158 420 112 420 100 456C94 488 122 512 148 520C166 526 178 540 192 536L184 508Z" class="flat"/><circle cx="132" cy="524" r="17" class="bone"/><path d="M126 538C120 555 112 575 108 598" class="long"/></g><rect x="189.0" y="92.0" width="22.0" height="7.2" rx="2.5" class="bone"/><path d="M189.0 95.6h-7M211.0 95.6h7" class="proc"/><ellipse cx="200" cy="95.6" rx="2.6" ry="2.4" class="spin"/><rect x="188.6" y="101.2" width="22.8" height="7.2" rx="2.5" class="bone"/><path d="M188.6 104.8h-7M211.4 104.8h7" class="proc"/><ellipse cx="200" cy="104.8" rx="2.6" ry="2.4" class="spin"/><rect x="188.2" y="110.4" width="23.6" height="7.2" rx="2.5" class="bone"/><path d="M188.2 114.0h-7M211.79999999999998 114.0h7" class="proc"/><ellipse cx="200" cy="114.0" rx="2.6" ry="2.4" class="spin"/><rect x="187.8" y="119.6" width="24.4" height="7.2" rx="2.5" class="bone"/><path d="M187.8 123.19999999999999h-7M212.20000000000002 123.19999999999999h7" class="proc"/><ellipse cx="200" cy="123.19999999999999" rx="2.6" ry="2.4" class="spin"/><rect x="187.4" y="128.8" width="25.2" height="7.2" rx="2.5" class="bone"/><path d="M187.4 132.4h-7M212.6 132.4h7" class="proc"/><ellipse cx="200" cy="132.4" rx="2.6" ry="2.4" class="spin"/><rect x="187.0" y="138.0" width="26.0" height="7.2" rx="2.5" class="bone"/><path d="M187.0 141.6h-7M213.0 141.6h7" class="proc"/><ellipse cx="200" cy="141.6" rx="2.6" ry="2.4" class="spin"/><rect x="186.6" y="147.2" width="26.8" height="7.2" rx="2.5" class="bone"/><path d="M186.6 150.79999999999998h-7M213.4 150.79999999999998h7" class="proc"/><ellipse cx="200" cy="150.79999999999998" rx="2.6" ry="2.4" class="spin"/><rect x="187.0" y="158.0" width="26.0" height="11.6" rx="4.1" class="bone"/><path d="M187.0 163.8h-7M213.0 163.8h7" class="proc"/><ellipse cx="200" cy="163.8" rx="2.6" ry="3.9" class="spin"/><rect x="186.55" y="172.6" width="26.9" height="11.6" rx="4.1" class="bone"/><path d="M186.55 178.4h-7M213.45000000000002 178.4h7" class="proc"/><ellipse cx="200" cy="178.4" rx="2.6" ry="3.9" class="spin"/><rect x="186.1" y="187.2" width="27.8" height="11.6" rx="4.1" class="bone"/><path d="M186.1 193.0h-7M213.9 193.0h7" class="proc"/><ellipse cx="200" cy="193.0" rx="2.6" ry="3.9" class="spin"/><rect x="185.65" y="201.8" width="28.7" height="11.6" rx="4.1" class="bone"/><path d="M185.65 207.60000000000002h-7M214.35 207.60000000000002h7" class="proc"/><ellipse cx="200" cy="207.60000000000002" rx="2.6" ry="3.9" class="spin"/><rect x="185.2" y="216.4" width="29.6" height="11.6" rx="4.1" class="bone"/><path d="M185.2 222.20000000000002h-7M214.79999999999998 222.20000000000002h7" class="proc"/><ellipse cx="200" cy="222.20000000000002" rx="2.6" ry="3.9" class="spin"/><rect x="184.75" y="231.0" width="30.5" height="11.6" rx="4.1" class="bone"/><path d="M184.75 236.8h-7M215.25 236.8h7" class="proc"/><ellipse cx="200" cy="236.8" rx="2.6" ry="3.9" class="spin"/><rect x="184.3" y="245.6" width="31.4" height="11.6" rx="4.1" class="bone"/><path d="M184.3 251.4h-7M215.70000000000002 251.4h7" class="proc"/><ellipse cx="200" cy="251.4" rx="2.6" ry="3.9" class="spin"/><rect x="183.85" y="260.2" width="32.3" height="11.6" rx="4.1" class="bone"/><path d="M183.85 266.0h-7M216.14999999999998 266.0h7" class="proc"/><ellipse cx="200" cy="266.0" rx="2.6" ry="3.9" class="spin"/><rect x="183.4" y="274.8" width="33.2" height="11.6" rx="4.1" class="bone"/><path d="M183.4 280.6h-7M216.60000000000002 280.6h7" class="proc"/><ellipse cx="200" cy="280.6" rx="2.6" ry="3.9" class="spin"/><rect x="182.95" y="289.4" width="34.1" height="11.6" rx="4.1" class="bone"/><path d="M182.95 295.2h-7M217.04999999999998 295.2h7" class="proc"/><ellipse cx="200" cy="295.2" rx="2.6" ry="3.9" class="spin"/><rect x="182.5" y="304.0" width="35.0" height="11.6" rx="4.1" class="bone"/><path d="M182.5 309.8h-7M217.5 309.8h7" class="proc"/><ellipse cx="200" cy="309.8" rx="2.6" ry="3.9" class="spin"/><rect x="182.05" y="318.6" width="35.9" height="11.6" rx="4.1" class="bone"/><path d="M182.05 324.40000000000003h-7M217.95000000000002 324.40000000000003h7" class="proc"/><ellipse cx="200" cy="324.40000000000003" rx="2.6" ry="3.9" class="spin"/><rect x="179.0" y="336" width="42" height="16.5" rx="5.8" class="bone"/><path d="M179.0 344.25h-7M221.0 344.25h7" class="proc"/><ellipse cx="200" cy="344.25" rx="2.6" ry="5.6" class="spin"/><rect x="178.0" y="357" width="44" height="16.5" rx="5.8" class="bone"/><path d="M178.0 365.25h-7M222.0 365.25h7" class="proc"/><ellipse cx="200" cy="365.25" rx="2.6" ry="5.6" class="spin"/><rect x="177.0" y="378" width="46" height="16.5" rx="5.8" class="bone"/><path d="M177.0 386.25h-7M223.0 386.25h7" class="proc"/><ellipse cx="200" cy="386.25" rx="2.6" ry="5.6" class="spin"/><rect x="176.0" y="399" width="48" height="16.5" rx="5.8" class="bone"/><path d="M176.0 407.25h-7M224.0 407.25h7" class="proc"/><ellipse cx="200" cy="407.25" rx="2.6" ry="5.6" class="spin"/><rect x="175.0" y="420" width="50" height="16.5" rx="5.8" class="bone"/><path d="M175.0 428.25h-7M225.0 428.25h7" class="proc"/><ellipse cx="200" cy="428.25" rx="2.6" ry="5.6" class="spin"/><path d="M178 443H222L212 500L202 522H198L188 500Z" class="bone"/><circle cx="191" cy="458" r="2.4" class="hole"/><circle cx="209" cy="458" r="2.4" class="hole"/><circle cx="191" cy="474" r="2.4" class="hole"/><circle cx="209" cy="474" r="2.4" class="hole"/><circle cx="191" cy="490" r="2.4" class="hole"/><circle cx="209" cy="490" r="2.4" class="hole"/><g class="hl hl-knee"><ellipse cx="200" cy="1116" rx="66" ry="40" fill="url(#dye)"/><path d="M292 1052L212 1110" class="needle"/><circle cx="212" cy="1110" r="1.8" class="tip"/><circle cx="212" cy="1110" r="4" class="dot"/></g><g class="hl hl-genicular"><path d="M136 990C142 1030 150 1048 166 1056C182 1064 196 1058 212 1048" class="nerve"/><path d="M264 990C258 1030 250 1048 234 1056" class="nerve"/><path d="M132 1210C146 1176 158 1160 172 1154C186 1148 200 1158 212 1168" class="nerve"/><ellipse cx="166" cy="1056" rx="20" ry="20" fill="url(#dye)"/><path d="M114 1034L166 1056" class="needle"/><circle cx="166" cy="1056" r="1.8" class="tip"/><circle cx="166" cy="1056" r="3.6" class="dot"/><circle cx="166" cy="1056" r="7" class="pulse p1"/><circle cx="166" cy="1056" r="7" class="pulse p2"/><circle cx="166" cy="1056" r="7" class="pulse p3"/><ellipse cx="234" cy="1056" rx="20" ry="20" fill="url(#dye)"/><path d="M286 1034L234 1056" class="needle"/><circle cx="234" cy="1056" r="1.8" class="tip"/><circle cx="234" cy="1056" r="3.6" class="dot"/><circle cx="234" cy="1056" r="7" class="pulse p1"/><circle cx="234" cy="1056" r="7" class="pulse p2"/><circle cx="234" cy="1056" r="7" class="pulse p3"/><ellipse cx="172" cy="1154" rx="20" ry="20" fill="url(#dye)"/><path d="M120 1176L172 1154" class="needle"/><circle cx="172" cy="1154" r="1.8" class="tip"/><circle cx="172" cy="1154" r="3.6" class="dot"/><circle cx="172" cy="1154" r="7" class="pulse p1"/><circle cx="172" cy="1154" r="7" class="pulse p2"/><circle cx="172" cy="1154" r="7" class="pulse p3"/></g><g class="hl hl-chronic"><ellipse cx="200" cy="122" rx="34" ry="46" fill="url(#dye)"/><ellipse cx="92" cy="184" rx="38" ry="38" fill="url(#dye)"/><ellipse cx="200" cy="390" rx="50" ry="70" fill="url(#dye)"/><ellipse cx="176" cy="474" rx="28" ry="34" fill="url(#dye)"/><ellipse cx="224" cy="474" rx="28" ry="34" fill="url(#dye)"/></g><g class="hl hl-guidance"><path d="M146 380L206 392L182 438Z" class="beam"/><g transform="rotate(-50 138 374)"><rect x="128" y="354" width="20" height="30" rx="6" class="probe"/></g><path d="M224 450L178 406" class="needle"/><circle cx="178" cy="406" r="1.8" class="tip"/><circle cx="178" cy="406" r="17" class="scope"/><path d="M178 383V397M178 415V429M155 406H169M187 406H201" class="scope"/></g><g class="hl hl-cervical"><ellipse cx="200" cy="122" rx="38" ry="52" fill="url(#dye)"/><path d="M262 150L214 128" class="needle"/><circle cx="214" cy="128" r="1.8" class="tip"/><circle cx="213" cy="128" r="3" class="dot"/></g><g class="hl hl-shoulder"><ellipse cx="92" cy="184" rx="46" ry="46" fill="url(#dye)"/><path d="M40 142L84 177" class="needle"/><circle cx="84" cy="177" r="1.8" class="tip"/><circle cx="86" cy="179" r="4" class="dot"/></g><g class="hl hl-back"><ellipse cx="200" cy="388" rx="62" ry="80" fill="url(#dye)"/></g><g class="hl hl-facet"><ellipse cx="200" cy="414" rx="46" ry="48" fill="url(#dye)"/><circle cx="180.0" cy="396" r="3.4" class="dot"/><circle cx="220.0" cy="396" r="3.4" class="dot"/><circle cx="179.0" cy="417" r="3.4" class="dot"/><circle cx="221.0" cy="417" r="3.4" class="dot"/><circle cx="178.0" cy="438" r="3.4" class="dot"/><circle cx="222.0" cy="438" r="3.4" class="dot"/><path d="M272 452L222 414" class="needle"/><circle cx="222" cy="414" r="1.8" class="tip"/></g><g class="hl hl-prf"><ellipse cx="236" cy="405" rx="30" ry="30" fill="url(#dye)"/><path d="M286 450L232 408" class="needle"/><circle cx="232" cy="408" r="1.8" class="tip"/><circle cx="230" cy="406" r="9" class="pulse p1"/><circle cx="230" cy="406" r="9" class="pulse p2"/><circle cx="230" cy="406" r="9" class="pulse p3"/><path d="M214 398C238 404 256 424 270 470" class="nerve"/></g><g class="hl hl-rf"><ellipse cx="175" cy="396" rx="13" ry="13" fill="url(#dye)"/><path d="M135 430L175 396" class="needle"/><circle cx="175" cy="396" r="1.8" class="tip"/><circle cx="175" cy="396" r="3.6" class="dot"/><ellipse cx="174" cy="417" rx="13" ry="13" fill="url(#dye)"/><path d="M134 451L174 417" class="needle"/><circle cx="174" cy="417" r="1.8" class="tip"/><circle cx="174" cy="417" r="3.6" class="dot"/><ellipse cx="225" cy="396" rx="13" ry="13" fill="url(#dye)"/><path d="M265 430L225 396" class="needle"/><circle cx="225" cy="396" r="1.8" class="tip"/><circle cx="225" cy="396" r="3.6" class="dot"/><ellipse cx="226" cy="417" rx="13" ry="13" fill="url(#dye)"/><path d="M266 451L226 417" class="needle"/><circle cx="226" cy="417" r="1.8" class="tip"/><circle cx="226" cy="417" r="3.6" class="dot"/></g><g class="hl hl-epidural"><ellipse cx="200" cy="400" rx="24" ry="72" fill="url(#dye)"/><path d="M200 336V440" class="canal"/><path d="M244 428L202 398" class="needle"/><circle cx="202" cy="398" r="1.8" class="tip"/></g><g class="hl hl-si"><ellipse cx="176" cy="474" rx="26" ry="42" fill="url(#dye)"/><ellipse cx="224" cy="474" rx="26" ry="42" fill="url(#dye)"/><path d="M268 518L226 478" class="needle"/><circle cx="226" cy="478" r="1.8" class="tip"/><path d="M180 450L188 500M220 450L212 500" class="canal"/></g><g class="hl hl-acute"><ellipse cx="200" cy="300" rx="170" ry="270" fill="url(#dye)"/></g><g class="hl hl-regional"><g transform="matrix(1 0 0 1 0 0)"><path d="M189 112C160 135 130 150 106 176C88 205 78 270 66 340M189 124C165 145 136 165 112 190C98 220 90 270 80 332M189 134C170 160 140 180 118 196" class="nerve"/><path d="M184 366C165 400 140 460 134 522C128 555 118 578 112 598M186 390C160 430 120 470 108 540" class="nerve"/></g><g transform="matrix(-1 0 0 1 400 0)"><path d="M189 112C160 135 130 150 106 176C88 205 78 270 66 340M189 124C165 145 136 165 112 190C98 220 90 270 80 332M189 134C170 160 140 180 118 196" class="nerve"/><path d="M184 366C165 400 140 460 134 522C128 555 118 578 112 598M186 390C160 430 120 470 108 540" class="nerve"/></g><ellipse cx="136" cy="156" rx="24" ry="24" fill="url(#dye)"/><path d="M96 120L132 154" class="needle"/><circle cx="132" cy="154" r="1.8" class="tip"/></g></g>
+          </svg>
+        </div>
+        <div class="captions"><span class="cap cap-cervical"><span lang="en">Neck (cervical spine)</span><span lang="ar">الرقبة (الفقرات العنقية)</span></span><span class="cap cap-shoulder"><span lang="en">Shoulder</span><span lang="ar">الكتف</span></span><span class="cap cap-back"><span lang="en">Back and lumbar spine</span><span lang="ar">الظهر والفقرات القطنية</span></span><span class="cap cap-facet"><span lang="en">Facet joint injection</span><span lang="ar">حقن المفاصل الوجيهية</span></span><span class="cap cap-prf"><span lang="en">Pulsed radiofrequency (PRF)</span><span lang="ar">التردد الحراري النبضي (PRF)</span></span><span class="cap cap-rf"><span lang="en">Radiofrequency ablation</span><span lang="ar">الكي بالتردد الحراري</span></span><span class="cap cap-epidural"><span lang="en">Epidural injection</span><span lang="ar">حقنة فوق الجافية (الإبيدورال)</span></span><span class="cap cap-si"><span lang="en">Sacroiliac joint</span><span lang="ar">المفصل العجزي الحرقفي</span></span><span class="cap cap-knee"><span lang="en">Knee injection</span><span lang="ar">حقن الركبة</span></span><span class="cap cap-genicular"><span lang="en">Genicular nerve PRF</span><span lang="ar">التردد النبضي للأعصاب الركبية (PRF)</span></span><span class="cap cap-chronic"><span lang="en">Chronic pain management</span><span lang="ar">علاج الألم المزمن</span></span><span class="cap cap-acute"><span lang="en">Acute pain management</span><span lang="ar">علاج الألم الحاد</span></span><span class="cap cap-regional"><span lang="en">Regional anesthesia</span><span lang="ar">التخدير الناحي</span></span><span class="cap cap-guidance"><span lang="en">Ultrasound and fluoroscopic guidance</span><span lang="ar">التوجيه بالموجات فوق الصوتية والتنظير الشعاعي</span></span></div>
+      </div>
+      <div class="steps">
+      <article class="step on" data-step="cervical">
+        <h3><span lang="en">Neck (cervical spine)</span><span lang="ar">الرقبة (الفقرات العنقية)</span></h3>
+        <p><span lang="en">Assessment and injection treatment for neck pain, including pain that spreads to the shoulder or arm.</span><span lang="ar">تقييم وعلاج آلام الرقبة بالحقن، بما فيها الألم الممتد إلى الكتف أو الذراع.</span></p>
+      </article>
+      <article class="step" data-step="shoulder">
+        <h3><span lang="en">Shoulder</span><span lang="ar">الكتف</span></h3>
+        <p><span lang="en">Injections for painful shoulder conditions, chosen after examining the joint and the tissues around it.</span><span lang="ar">حقن لحالات ألم الكتف، تُختار بعد فحص المفصل والأنسجة المحيطة به.</span></p>
+      </article>
+      <article class="step" data-step="back">
+        <h3><span lang="en">Back and lumbar spine</span><span lang="ar">الظهر والفقرات القطنية</span></h3>
+        <p><span lang="en">Finding the likely source of lower back pain, whether joint, disc or nerve, before choosing a treatment.</span><span lang="ar">تحديد المصدر المرجّح لألم أسفل الظهر، سواء كان المفصل أو الغضروف أو العصب، قبل اختيار العلاج.</span></p>
+      </article>
+      <article class="step" data-step="facet">
+        <h3><span lang="en">Facet joint injection</span><span lang="ar">حقن المفاصل الوجيهية</span></h3>
+        <p><span lang="en">Medicine placed at the small joints at the back of the spine, to help diagnose and relieve pain coming from them.</span><span lang="ar">حقن الدواء عند المفاصل الصغيرة خلف العمود الفقري للمساعدة في تشخيص الألم الصادر منها وتخفيفه.</span></p>
+      </article>
+      <article class="step" data-step="prf">
+        <h3><span lang="en">Pulsed radiofrequency (PRF)</span><span lang="ar">التردد الحراري النبضي (PRF)</span></h3>
+        <p><span lang="en">Short bursts of radiofrequency energy near a nerve, with pauses that keep the tissue temperature low.</span><span lang="ar">دفعات قصيرة من طاقة التردد الراديوي قرب العصب، تتخللها فترات توقف تُبقي حرارة النسيج منخفضة.</span></p>
+      </article>
+      <article class="step" data-step="rf">
+        <h3><span lang="en">Radiofrequency ablation</span><span lang="ar">الكي بالتردد الحراري</span></h3>
+        <p><span lang="en">Heat from a needle tip interrupts the small nerves that carry pain signals from a joint.</span><span lang="ar">حرارة من رأس الإبرة تقطع إشارات الألم في الأعصاب الدقيقة المغذية للمفصل.</span></p>
+      </article>
+      <article class="step" data-step="epidural">
+        <h3><span lang="en">Epidural injection</span><span lang="ar">حقنة فوق الجافية (الإبيدورال)</span></h3>
+        <p><span lang="en">Medicine delivered into the epidural space around irritated spinal nerves.</span><span lang="ar">إيصال الدواء إلى الحيز فوق الجافية حول الأعصاب الشوكية المتهيّجة.</span></p>
+      </article>
+      <article class="step" data-step="si">
+        <h3><span lang="en">Sacroiliac joint</span><span lang="ar">المفصل العجزي الحرقفي</span></h3>
+        <p><span lang="en">Injection at the joint between the spine and pelvis, a common and often missed source of low back and buttock pain.</span><span lang="ar">الحقن في المفصل الواصل بين العمود الفقري والحوض، وهو مصدر شائع وكثيراً ما يُغفل لألم أسفل الظهر والأرداف.</span></p>
+      </article>
+      <article class="step" data-step="knee">
+        <h3><span lang="en">Knee injection</span><span lang="ar">حقن الركبة</span></h3>
+        <p><span lang="en">Injections into or around the knee joint to ease pain and stiffness, such as from osteoarthritis.</span><span lang="ar">حقن داخل مفصل الركبة أو حوله لتخفيف الألم والتيبس، كما في خشونة المفصل.</span></p>
+      </article>
+      <article class="step" data-step="genicular">
+        <h3><span lang="en">Genicular nerve PRF</span><span lang="ar">التردد النبضي للأعصاب الركبية (PRF)</span></h3>
+        <p><span lang="en">Pulsed radiofrequency applied to the small genicular nerves that carry pain from the knee.</span><span lang="ar">تطبيق التردد الراديوي النبضي على الأعصاب الركبية الصغيرة الناقلة للألم من الركبة.</span></p>
+      </article>
+      <article class="step" data-step="chronic">
+        <h3><span lang="en">Chronic pain management</span><span lang="ar">علاج الألم المزمن</span></h3>
+        <p><span lang="en">A plan for long-lasting pain, combining medicines and procedures to suit each patient.</span><span lang="ar">خطة علاجية للألم طويل الأمد، تجمع بين الأدوية والإجراءات بما يناسب كل مريض.</span></p>
+      </article>
+      <article class="step" data-step="acute">
+        <h3><span lang="en">Acute pain management</span><span lang="ar">علاج الألم الحاد</span></h3>
+        <p><span lang="en">Pain control around surgery and after injury, combining medicines and nerve blocks to suit each patient.</span><span lang="ar">السيطرة على الألم المرافق للعمليات والإصابات، بالجمع بين الأدوية وإحصار الأعصاب بما يناسب كل مريض.</span></p>
+      </article>
+      <article class="step" data-step="regional">
+        <h3><span lang="en">Regional anesthesia</span><span lang="ar">التخدير الناحي</span></h3>
+        <p><span lang="en">Numbing only the part of the body being operated on, using spinal, epidural or peripheral nerve blocks.</span><span lang="ar">تخدير الجزء المراد إجراء العملية عليه فقط، بالتخدير النصفي أو فوق الجافية أو إحصار الأعصاب الطرفية.</span></p>
+      </article>
+      <article class="step" data-step="guidance">
+        <h3><span lang="en">Ultrasound and fluoroscopic guidance</span><span lang="ar">التوجيه بالموجات فوق الصوتية والتنظير الشعاعي</span></h3>
+        <p><span lang="en">Needle procedures are guided by ultrasound or fluoroscopy (live X-ray) to place the needle accurately.</span><span lang="ar">تُوجَّه الإبرة في الإجراءات بالموجات فوق الصوتية أو بالتنظير الشعاعي (الأشعة الحية) لوضعها بدقة.</span></p>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad ad-banner"><p><span lang="en">Advertisements</span><span lang="ar">إعلانات</span></p>
+<center>
+                    <!--            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
+                    <!-- AhlamWeb_Box -->
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-8234881172646345"
+                         data-ad-slot="9286012288"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </center>
+</aside>
+
+  <section class="wrap about" id="about">
+    <h2><span lang="en">About</span><span lang="ar">نبذة</span></h2>
+    <p><span lang="en">I am Mohammad Ibreighith (DrMSI), an anesthesia and intensive care specialist based in Amman, Jordan, with fellowship training in regional anesthesia and acute pain.</span><span lang="ar">أنا محمد ابريغيث (DrMSI)، أخصائي تخدير وعناية مركزة في عمّان بالأردن، حاصل على زمالة في التخدير الناحي وعلاج الألم الحاد.</span></p>
+    <p><span lang="en">My work covers anesthesia and pain management, from nerve blocks around surgery to ultrasound and fluoroscopy guided procedures for acute and chronic pain in the back, neck, shoulder and knee.</span><span lang="ar">يشمل عملي التخدير وعلاج الألم، من إحصار الأعصاب المرافق للعمليات إلى الإجراءات الموجهة بالموجات فوق الصوتية والتنظير الشعاعي لعلاج الألم الحاد والمزمن في الظهر والرقبة والكتف والركبة.</span></p>
+    <p><a href="https://www.youtube.com/@drmsi_com" target="_blank" rel="noopener"><span lang="en">Watch my anesthesia and pain channel on YouTube</span><span lang="ar">شاهد قناتي على يوتيوب عن التخدير وعلاج الألم</span></a></p>
+  </section>
+
+  <aside class="ad ad-square"><p><span lang="en">Advertisements</span><span lang="ar">إعلانات</span></p>
+<center>
+                    <!--            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
+                    <!-- AhlamWeb_Box -->
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-8234881172646345"
+                         data-ad-slot="9286012288"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </center>
+</aside>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2><span lang="en">Get in touch</span><span lang="ar">تواصل معي</span></h2>
+      <p><span lang="en">Send a message on the Advanced Pain Management Facebook page, or follow me on LinkedIn, YouTube and Instagram. In an emergency, go to the nearest hospital, or call 911.</span><span lang="ar">أرسل رسالة عبر صفحة مركز علاج الالم المتقدم على فيسبوك، أو تابعني على لينكدإن ويوتيوب وإنستغرام. في الحالات الطارئة توجّه إلى أقرب مستشفى، أو اتصل على 911.</span></p>
+      <div class="actions"><a class="btn" href="https://www.facebook.com/AdvancedPainMGC" target="_blank" rel="noopener"><span lang="en">Message on Facebook</span><span lang="ar">راسلني على فيسبوك</span></a><a class="btn alt" href="https://www.linkedin.com/in/drmsi/" target="_blank" rel="noopener"><span lang="en">LinkedIn profile</span><span lang="ar">الملف على لينكدإن</span></a><a class="btn alt" href="https://www.youtube.com/@drmsi_com" target="_blank" rel="noopener"><span lang="en">YouTube channel</span><span lang="ar">قناة يوتيوب</span></a><a class="btn alt" href="https://www.instagram.com/drmsi" target="_blank" rel="noopener"><span lang="en">Instagram @drmsi</span><span lang="ar">إنستغرام @drmsi</span></a></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://apps.apple.com/tt/developer/mohammad-ibreighith/id911144500" target="_blank" rel="noopener" class="store" aria-label="My apps on the App Store" title="My apps on the App Store"><img src="/images/applestore.png" width="48" height="48" alt=""></a>
+      <a href="https://play.google.com/store/apps/dev?id=7509485406304298835" target="_blank" rel="noopener" class="store" aria-label="My apps on Google Play" title="My apps on Google Play"><img src="/images/googleplay.png" width="48" height="48" alt=""></a>
+      <a href="https://dev.epicgames.com/community/profile/organization/y1aQ2/mohammad-ibreighith" target="_blank" rel="noopener" class="store epic" aria-label="My Epic Games developer profile" title="My Epic Games developer profile">Epic</a>
+      <a href="/policy.html"><span lang="en">Privacy policy</span><span lang="ar">سياسة الخصوصية</span></a>
+    </nav>
+    <p><span lang="en">This page is general information, not medical advice. Which treatment suits you, if any, depends on a consultation.</span><span lang="ar">هذه الصفحة للمعلومات العامة وليست استشارة طبية. اختيار العلاج المناسب، إن لزم، يتم بعد الاستشارة.</span></p>
+    <p>&copy; 2026 DrMSI</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, screen = document.getElementById('screen'),
+      stage = document.getElementById('stage'), steps = [].slice.call(document.querySelectorAll('.step'));
+  var titles = { en: 'Dr. Mohammad Ibreighith | Anesthesia, ICU and Pain', ar: 'د. محمد ابريغيث | التخدير والعناية المركزة وعلاج الألم' };
+  function setLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = titles[l];
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var asked = new URLSearchParams(location.search).get('lang');
+  setLang((asked || saved) === 'ar' ? 'ar' : 'en');
+  document.getElementById('lang').addEventListener('click', function () { setLang(root.lang === 'ar' ? 'en' : 'ar'); });
+
+  // The active treatment is the last one whose top has passed the reading line.
+  var queued = false;
+  function update() {
+    queued = false;
+    var narrow = window.matchMedia('(max-width:820px)').matches;
+    var line = narrow ? stage.getBoundingClientRect().height + window.innerHeight * 0.2 : window.innerHeight * 0.6;
+    var active = steps[0];
+    steps.forEach(function (s) {
+      var probe = s.getBoundingClientRect().top + (narrow ? 0 : s.offsetHeight * 0.3);
+      if (probe < line) active = s;
+    });
+    steps.forEach(function (s) { s.classList.toggle('on', s === active); });
+    screen.setAttribute('data-step', active.getAttribute('data-step'));
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>
