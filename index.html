@@ -39,12 +39,12 @@ html[lang="ar"] h1{letter-spacing:0;line-height:1.35}
 .pick{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px 24px 40px;max-width:1120px;width:100%;margin:0 auto}
 .card{display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;padding:28px;border-radius:24px;text-decoration:none;color:#fff;border:2px solid transparent;position:relative;overflow:hidden}
 .card:hover,.card:focus-visible{border-color:#fff}
-.card h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;font-weight:600}
+.card h2{margin-top:24px;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;font-weight:600}
 .card p{margin-top:10px;max-width:26em;opacity:.92}
 .card .go{margin-top:18px;font-weight:600}
 .doc{background:linear-gradient(160deg,#0d655f,#0c1a22 80%)}
 .gm{background:linear-gradient(160deg,#4a3fa8,#0f1226 80%)}
-.card img{position:absolute;top:24px;inset-inline-start:24px;width:132px;height:132px;object-fit:cover;object-position:50% 20%;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
+.card img{display:block;margin-bottom:auto;width:132px;height:132px;flex:none;object-fit:cover;object-position:50% 20%;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
 footer{padding:0 24px 28px;text-align:center;font-size:.9rem;color:#9fb4be}
 footer a{color:#cfe2e8}
 @media(max-width:700px){.pick{grid-template-columns:1fr}.card{min-height:300px}}
