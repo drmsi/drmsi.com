@@ -46,6 +46,12 @@ html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.35}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-block;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:500;border:1.5px solid var(--coral);background:var(--coral);color:#190c08}
 .btn.alt{background:none;color:var(--sea);border-color:var(--sea)}
+.bdhead{display:flex;align-items:center;gap:16px}
+.bdhead img{width:72px;height:72px;border-radius:16px;flex:none}
+.bdcover{display:block;width:100%;max-width:720px;height:auto;border-radius:16px;margin-top:22px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;max-width:720px}
+.gallery img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#0f1226}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .game{background:var(--deep);padding-block:64px}
 .game h2,.sabout h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;font-weight:600}
 .game p,.sabout p{margin-top:14px;max-width:44em}
@@ -88,8 +94,15 @@ footer p{margin-top:6px;color:#9aa3c8}
   </section>
 
   <section class="game" id="game"><div class="wrap">
-    <h2>Brinkdrop: Cut &amp; Claim</h2>
+    <div class="bdhead"><img src="/images/brinkdrop-icon.png" width="96" height="96" alt="Brinkdrop: Cut &amp; Claim app icon"><h2>Brinkdrop: Cut &amp; Claim</h2></div>
     <p><span lang="en">My debut game is a 3D island-capture arcade game with solo campaigns, co-op and competitive Versus. It is free to play, with crossplay across PC, Android and iOS.</span><span lang="ar">لعبتي الأولى لعبة أركيد ثلاثية الأبعاد للاستيلاء على الجزر، فيها حملات فردية ولعب تعاوني ومواجهات تنافسية. مجانية، وتدعم اللعب المشترك بين الكمبيوتر وأندرويد وآيفون.</span></p>
+    <img class="bdcover" src="/images/brinkdrop-cover.jpg" width="1100" height="614" alt="Brinkdrop: Cut &amp; Claim cover art" loading="lazy">
+    <div class="gallery">
+      <img src="/images/brinkdrop-shot-1.jpg" width="540" height="960" alt="Brinkdrop: Cut &amp; Claim gameplay" loading="lazy">
+      <img src="/images/brinkdrop-shot-2.jpg" width="540" height="960" alt="Brinkdrop: Cut &amp; Claim gameplay" loading="lazy">
+      <img src="/images/brinkdrop-shot-3.jpg" width="540" height="960" alt="Brinkdrop: Cut &amp; Claim gameplay" loading="lazy">
+      <img src="/images/brinkdrop-shot-4.jpg" width="540" height="960" alt="Brinkdrop: Cut &amp; Claim gameplay" loading="lazy">
+    </div>
     <ul class="tags"><li><span lang="en">Free to play</span><span lang="ar">مجانية</span></li><li><span lang="en">Crossplay</span><span lang="ar">لعب مشترك</span></li><li>PC</li><li>Android</li><li>iOS</li><li><span lang="en">Arabic and English</span><span lang="ar">عربي وإنجليزي</span></li></ul>
     <div class="actions"><a class="btn" href="https://brinkdrop.com" target="_blank" rel="noopener">brinkdrop.com</a></div>
     <p class="pub"><span lang="en">Developed and published by Dr. Mohammad S. Ibreighith, independent developer (DrMSI Games), Jordan.</span><span lang="ar">طوّرها ونشرها د. محمد س. ابريغيث، مطوّر مستقل (DrMSI Games)، الأردن.</span></p>
